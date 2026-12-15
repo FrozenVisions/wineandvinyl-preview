@@ -23,7 +23,7 @@ function page({ file, title, description, current, main, scripts = [] }) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#3C1219">
+  <meta name="theme-color" content="#6B1D2A">
   <title>${title}</title>
   <meta name="description" content="${description}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -32,7 +32,7 @@ function page({ file, title, description, current, main, scripts = [] }) {
 <body>
   <a class="skip" href="#content">Skip to content</a>
   <div class="preview-bar">
-    <div class="wrap"><p>Sales preview · example listings only, nothing here is for sale</p></div>
+    <div class="wrap"><p>Sales preview. Example listings only. Nothing here is for sale.</p></div>
   </div>
   <header class="site-header">
     <div class="wrap header-row">
@@ -56,7 +56,7 @@ ${main}
     <div class="wrap footer-grid">
       <div>
         <p class="footer-name">Wine &amp; Vinyl</p>
-        <p>Independent second-hand records in Somerset.</p>
+        <p>A small second-hand record shop in Somerset. Just the two of us.</p>
         <p class="domain">wineandvinyl.co.uk</p>
       </div>
       <nav class="footer-nav" aria-label="Footer">
@@ -88,119 +88,89 @@ ${scriptTags}
   console.log("wrote", file);
 }
 
+const RULE = `<svg class="rule" viewBox="0 0 220 14" width="180" height="12" aria-hidden="true"><path d="M2 8 C 28 3, 46 12, 78 7 S 130 2, 168 9 S 200 12, 218 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+
 const hero = `
-    <section class="wrap hero">
-      <div>
-        <p class="kicker">Somerset · second-hand vinyl</p>
-        <h1>Wine &amp; Vinyl</h1>
-        <svg class="squiggle" viewBox="0 0 180 16" width="150" height="14" aria-hidden="true">
-          <path d="M2 10 C 24 2, 40 15, 62 8 S 104 1, 132 9 S 162 15, 178 5" fill="none" stroke="#6E2230" stroke-width="2.6" stroke-linecap="round"/>
-        </svg>
-        <p class="deck">A new independent second-hand record shop in Somerset, started by a couple. Graded vinyl, VG+ and above, online and from the shop.</p>
-        <div class="hero-actions">
-          <a class="button" href="/shop/">Browse the shop</a>
-          <a class="button button-ghost" href="/sell/">Sell us your records</a>
-        </div>
-        <p class="muted">Rock, indie, alternative, Britpop, soul and classic pop. The shop page uses example listings while real stock is still to come.</p>
+    <section class="window wrap">
+      <div class="sign">
+        <p class="stamp">Example shop</p>
+        <h1>We're a small shop in Somerset.</h1>
+        ${RULE}
+        <p>Just the two of us. Second-hand vinyl, from the shop and online.</p>
+        <p>We only put out records at VG+ and above.</p>
+        <p class="sign-links">
+          <a class="button" href="/shop/">See the racks</a>
+          <a class="button button-ghost" href="/sell/">Sell us records</a>
+        </p>
       </div>
-      <svg class="hero-art" viewBox="0 0 420 460" role="img" aria-label="A wine glass whose bowl is a vinyl record">
-        <g transform="rotate(-8 120 230)">
-          <rect x="36" y="118" width="148" height="198" fill="#6E2230"/>
-        </g>
-        <g transform="rotate(5 170 220)">
-          <rect x="86" y="92" width="154" height="208" fill="#FBF7F1" stroke="#1C1214" stroke-width="3"/>
-          <rect x="104" y="128" width="92" height="14" fill="#1C1214"/>
-          <rect x="104" y="156" width="58" height="8" fill="#6E2230"/>
-        </g>
-        <g class="hero-disc">
-          <circle cx="268" cy="214" r="108" fill="#141414"/>
-          <circle cx="268" cy="214" r="109" fill="none" stroke="#1C1214" stroke-width="3"/>
-          <circle cx="268" cy="214" r="82" fill="none" stroke="#C4BDB4" stroke-width="2"/>
-          <circle cx="268" cy="214" r="60" fill="none" stroke="#C4BDB4" stroke-width="1.6"/>
-          <circle cx="268" cy="214" r="30" fill="#F4EBDD"/>
-          <circle cx="268" cy="214" r="8" fill="#7A2432"/>
-          <path d="M214 176 C 236 150, 258 148, 286 176" fill="none" stroke="#F7F1E8" stroke-width="3" stroke-linecap="round"/>
-        </g>
-        <path d="M266 322 C 274 352, 256 386, 268 412" fill="none" stroke="#1C1214" stroke-width="5" stroke-linecap="round"/>
-        <ellipse cx="270" cy="424" rx="58" ry="13" fill="#1C1214"/>
-      </svg>
-    </section>
-    <section class="wrap section" aria-labelledby="genres-heading">
-      <h2 id="genres-heading">Shop by genre</h2>
-      <p class="section-intro">Six shelves. The same rule on each: VG+ and above.</p>
-      <div class="genre-grid">
-        <a class="genre-tile" href="/shop/?genre=Rock"><span>Shop</span><strong>Rock</strong></a>
-        <a class="genre-tile" href="/shop/?genre=Indie"><span>Shop</span><strong>Indie</strong></a>
-        <a class="genre-tile" href="/shop/?genre=Alternative"><span>Shop</span><strong>Alternative</strong></a>
-        <a class="genre-tile" href="/shop/?genre=Britpop"><span>Shop</span><strong>Britpop</strong></a>
-        <a class="genre-tile" href="/shop/?genre=Soul"><span>Shop</span><strong>Soul</strong></a>
-        <a class="genre-tile" href="/shop/?genre=Classic%20pop"><span>Shop</span><strong>Classic pop</strong></a>
+      <div class="sleeve-stack" aria-hidden="true">
+        <div class="fake-sleeve wine"><span>Staff copy</span><strong>blank</strong></div>
+        <div class="fake-sleeve ink"><span>New in</span><strong>empty</strong></div>
+        <div class="fake-sleeve cream"><span>Example</span><strong>not stock</strong></div>
       </div>
     </section>
-    <section class="band" aria-labelledby="grading-heading">
-      <div class="wrap band-pad">
-        <h2 id="grading-heading">Why our grading</h2>
-        <p class="section-intro">Wine &amp; Vinyl only shelves records at VG+ and above, using a Goldmine-style scale. The short version:</p>
-        <div class="grade-grid">
-          <article class="grade-card">
-            <p class="mark">M</p>
-            <h3>Mint</h3>
-            <p>Unplayed, with nothing to mark it. It still looks as it did when it was pressed.</p>
-          </article>
-          <article class="grade-card">
-            <p class="mark">NM</p>
-            <h3>Near Mint</h3>
-            <p>Barely handled. It plays cleanly, and the surface shows only the lightest signs of use.</p>
-          </article>
-          <article class="grade-card">
-            <p class="mark">VG+</p>
-            <h3>Very Good Plus</h3>
-            <p>Played, and looked after. Light scuffs are fine. Any ticks stay in the background and the record does not skip. The sleeve can have mild ring-wear or a small crease and should still be solid.</p>
-            <p class="floor">The shop floor</p>
-          </article>
-        </div>
-      </div>
+    <section class="wrap shelves" aria-labelledby="genres-heading">
+      <h2 id="genres-heading">What we'll stock</h2>
+      ${RULE}
+      <ul class="genre-scatter">
+        <li><a href="/shop/?genre=Rock">Rock</a></li>
+        <li><a href="/shop/?genre=Indie">Indie</a></li>
+        <li><a href="/shop/?genre=Alternative">Alternative</a></li>
+        <li><a href="/shop/?genre=Britpop">Britpop</a></li>
+        <li><a href="/shop/?genre=Soul">Soul</a></li>
+        <li><a href="/shop/?genre=Classic%20pop">Classic pop</a></li>
+      </ul>
     </section>
-    <section class="visit-band" aria-labelledby="visit-heading">
-      <div class="wrap band-pad visit-layout">
-        <div>
-          <h2 id="visit-heading">Visit the shop in Somerset</h2>
-          <p>A physical shop, as well as online. The address, hours and phone are not set yet.</p>
-          <dl class="facts">
-            <div><dt>Address</dt><dd>Shop address coming soon</dd></div>
-            <div><dt>Opening hours</dt><dd>Opening hours coming soon</dd></div>
-            <div><dt>Phone</dt><dd>Phone coming soon</dd></div>
-          </dl>
-          <p><a href="/about/">About the shop</a></p>
-        </div>
-        <div class="map-placeholder">
-          <div>
-            <p class="hand">Map coming soon</p>
-            <p>Somerset</p>
-          </div>
-        </div>
-      </div>
+    <section class="pinboard wrap" aria-label="Notes from the shop">
+      <article class="note note-pick">
+        <p class="tape" aria-hidden="true"></p>
+        <h2>Staff picks this week</h2>
+        <p>Nothing on the shelf yet. When we open, this card will be a record one of us actually likes. For now it's blank.</p>
+      </article>
+      <article class="chalk">
+        <h2>New in the racks</h2>
+        <p>Crates are still empty. Example records are on the shop page so you can see the layout.</p>
+        <p><a href="/shop/">Shop page</a></p>
+      </article>
+      <article class="note note-grade">
+        <h2>How we grade</h2>
+        <p>We only put out records at VG+ and above. We use a Goldmine-style scale, in our own words.</p>
+        <p>Mint means unplayed. Near Mint has barely been handled and plays cleanly. Very Good Plus has been played and looked after. Light scuffs are fine. Ticks stay in the background and the record does not skip. The sleeve can have a bit of ring-wear or a small crease, and it should still be complete.</p>
+        <p>Anything below that, we don't sell.</p>
+      </article>
+      <article class="note note-visit">
+        <p class="tape" aria-hidden="true"></p>
+        <h2>The shop</h2>
+        <p>We're in Somerset. The address isn't up yet.</p>
+        <dl class="facts">
+          <div><dt>Address</dt><dd>Shop address coming soon</dd></div>
+          <div><dt>Opening hours</dt><dd>Opening hours coming soon</dd></div>
+          <div><dt>Phone</dt><dd>Phone coming soon</dd></div>
+        </dl>
+        <p><a href="/about/">A bit more about us</a></p>
+      </article>
     </section>
-    <section class="wrap section" aria-labelledby="list-heading">
-      <h2 id="list-heading">Hear when the shop opens its crates</h2>
-      <p class="section-intro">Leave an email for news of real stock. This signup is part of the preview and does not send.</p>
+    <section class="wrap list-note" aria-labelledby="list-heading">
+      <h2 id="list-heading">Want a note when we've actually got records?</h2>
+      <p>Leave an email. This box is part of the preview and does not send.</p>
       <form data-preview-form data-preview-message="Preview only. This signup does not send.">
         <div class="signup">
           <div>
             <label for="list-email">Email address</label>
             <input id="list-email" name="email" type="email" autocomplete="email" required>
           </div>
-          <button class="button" type="submit">Join the list</button>
+          <button class="button" type="submit">Leave it with us</button>
         </div>
         <p class="form-note">Preview only. This form does not send.</p>
         <p class="form-result" data-preview-result hidden></p>
       </form>
-    </section>`;
+    </section>
+`;
 
 page({
   file: "index.html",
-  title: "Wine & Vinyl — second-hand records in Somerset",
-  description: "Sales preview for Wine & Vinyl, a new independent second-hand record shop in Somerset. Example listings only.",
+  title: "Wine & Vinyl, second-hand records in Somerset",
+  description: "Sales preview for Wine & Vinyl, a small second-hand record shop in Somerset. Example listings only.",
   current: "home",
   main: hero,
 });
@@ -241,15 +211,15 @@ const filters = `
 
 page({
   file: "shop/index.html",
-  title: "Shop — Wine & Vinyl",
+  title: "Shop, Wine & Vinyl",
   description: "Example listings for Wine & Vinyl. Not real stock. Graded vinyl, VG+ and above.",
   current: "shop",
   scripts: ["/js/catalog.js", "/js/shop.js"],
   main: `
     <div class="wrap page-head">
-      <p class="kicker">Preview shop</p>
-      <h1>Example listings</h1>
-      <p>These are well-known records in the genres Wine &amp; Vinyl will stock. They are not copies for sale, the sleeve art is a placeholder, and the prices are examples.</p>
+      <p class="stamp">Examples</p>
+      <h1>The racks</h1>
+      <p>These are example listings of well-known records in the styles we'll stock. They are not our copies. The prices are examples. The sleeves are stock cards we drew, not the real covers.</p>
       ${filters}
       <p id="result-count" class="result-count" aria-live="polite"></p>
       <p id="added-status" class="visually-hidden" role="status"></p>
@@ -259,7 +229,7 @@ page({
 
 page({
   file: "record/index.html",
-  title: "Example record — Wine & Vinyl",
+  title: "Example record, Wine & Vinyl",
   description: "Example record page for the Wine & Vinyl sales preview. Not a real copy in stock.",
   current: "shop",
   scripts: ["/js/catalog.js", "/js/record.js"],
@@ -272,15 +242,15 @@ page({
 
 page({
   file: "basket/index.html",
-  title: "Basket — Wine & Vinyl",
+  title: "Basket, Wine & Vinyl",
   description: "Preview basket for Wine & Vinyl. Stored in this browser only. No payment.",
   current: "basket",
   scripts: ["/js/catalog.js", "/js/basket.js"],
   main: `
     <div class="wrap page-head">
-      <p class="kicker">Preview only</p>
+      <p class="stamp">Preview</p>
       <h1>Basket</h1>
-      <p>Nothing here can be paid for. The list stays in this browser, on this device.</p>
+      <p>You can't pay for anything here. This list stays in this browser, on this device.</p>
       <p id="added-status" class="visually-hidden" role="status"></p>
       <div id="basket-contents"></div>
     </div>`,
@@ -288,15 +258,15 @@ page({
 
 page({
   file: "sell/index.html",
-  title: "Sell us your records — Wine & Vinyl",
+  title: "Sell us your records, Wine & Vinyl",
   description: "Tell Wine & Vinyl about records you would like to sell. This form is a preview and does not send.",
   current: "sell",
   main: `
     <div class="wrap page-head prose">
-      <p class="kicker">From your shelves</p>
+      <p class="stamp">Not sent</p>
       <h1>Sell us your records</h1>
-      <p>Wine &amp; Vinyl is a new shop for graded second-hand vinyl: rock, indie, alternative, Britpop, soul and classic pop, at VG+ and above. If you have records in that world, send a note.</p>
-      <p>This form is a preview. It does not send anything, and nobody receives it.</p>
+      <p>We're a small shop in Somerset. Just the two of us. If your records are VG+ or better, and they're rock, indie, alternative, Britpop, soul or classic pop, tell us what you've got.</p>
+      <p>This form does not send. Nobody gets it. It's here so you can see the page.</p>
       <form class="form-grid" data-preview-form data-preview-message="Preview only. Nothing was sent, and nobody received this.">
         <div>
           <label for="sell-name">Name</label>
@@ -323,17 +293,17 @@ page({
 
 page({
   file: "about/index.html",
-  title: "About and visit — Wine & Vinyl",
+  title: "About and visit, Wine & Vinyl",
   description: "About Wine & Vinyl, a new independent second-hand record shop in Somerset. Address and hours coming soon.",
   current: "about",
   main: `
     <div class="wrap page-head prose">
-      <p class="kicker">Somerset</p>
-      <h1>About &amp; visit</h1>
-      <p>Wine &amp; Vinyl is a new independent second-hand record shop in Somerset, started by a couple. It will sell online and from a physical shop.</p>
-      <h2>On the shelves</h2>
-      <p>Graded vinyl, VG+ and above only, in rock, indie, alternative, Britpop, soul and classic pop. Grading follows a Goldmine-style scale. The shop floor is Very Good Plus: played and looked after, with no skips, and sleeves that are still solid.</p>
-      <h2>Visit</h2>
+      <p class="stamp">Somerset</p>
+      <h1>About the shop</h1>
+      <p>We're a couple starting a second-hand record shop in Somerset. We'll sell online and from a real shop.</p>
+      <h2>What goes on the shelf</h2>
+      <p>Vinyl at VG+ and above. Rock, indie, alternative, Britpop, soul and classic pop. We grade in a Goldmine style. VG+ is the floor: played and looked after, no skips, sleeve still in one piece. We don't sell anything below that.</p>
+      <h2>Visiting</h2>
       <dl class="facts">
         <div><dt>Address</dt><dd>Shop address coming soon</dd></div>
         <div><dt>Opening hours</dt><dd>Opening hours coming soon</dd></div>
@@ -346,7 +316,7 @@ page({
         </div>
       </div>
       <h2>This preview</h2>
-      <p>The listings are examples, not stock. Prices, grades and sleeve art are placeholders. Logo ideas for the shop are on the <a href="/logos/">logos page</a>.</p>
+      <p>The listings are examples, not our stock. Prices, grades and the drawn sleeves are placeholders. Logo sketches are on the <a href="/logos/">logos page</a>.</p>
     </div>`,
 });
 
@@ -354,7 +324,7 @@ const logos = [
   ["glass", "01", "01-glass-and-groove", "Glass &amp; Groove", "A wine glass whose bowl is a spinning record."],
   ["vine", "02", "02-vine-label", "Vine Label", "A grapevine growing across the label of a record."],
   ["tonearm", "03", "03-bottle-tonearm", "Bottle Tonearm", "A wine bottle shaped into the tonearm, needle on the disc."],
-  ["needle", "04", "04-needle-ampersand", "Needle Ampersand", "A script wordmark whose ampersand drops like a needle."],
+  ["needle", "04", "04-needle-ampersand", "Needle Ampersand", "A hand-lettered wordmark whose ampersand drops like a needle."],
   ["stamp", "05", "05-cellar-stamp", "Cellar Stamp", "An imperfect ink stamp with a record pressed in the centre."],
   ["cork", "06", "06-cork-and-groove", "Cork &amp; Groove", "A wine cork seen end-on, the face cut as a record."],
 ];
@@ -364,7 +334,7 @@ const picker = logos.map(([id, , , name]) =>
 
 const options = logos.map(([id, num, file, name, description]) => `
       <section class="logo-option" id="${id}" aria-labelledby="${id}-title">
-        <p class="kicker">${num}</p>
+        <p class="stamp">${num}</p>
         <h2 id="${id}-title">${name}</h2>
         <p>${description}</p>
         <p><button type="button" class="button" data-pick="${id}">Use this logo</button></p>
@@ -388,15 +358,15 @@ const options = logos.map(([id, num, file, name, description]) => `
 
 page({
   file: "logos/index.html",
-  title: "Logo ideas — Wine & Vinyl",
+  title: "Logo ideas, Wine & Vinyl",
   description: "Six original hand-drawn logo proposals for Wine & Vinyl. No existing shop logo was found.",
   current: "logos",
   scripts: ["/js/logos-page.js"],
   main: `
     <div class="wrap page-head">
-      <p class="kicker">For the header</p>
-      <h1>Logo ideas</h1>
-      <p class="prose">No existing logo was found for this Somerset shop. wineandvinyl.co.uk currently shows a host holding page, not a shop site, and similar names elsewhere belong to other businesses. These six marks are original proposals for this preview. Pick one and the header keeps it in this browser.</p>
+      <p class="stamp">Sketches</p>
+      <h1>Six tries at a logo</h1>
+      <p class="prose">We looked for a logo for this Somerset shop and didn't find one. wineandvinyl.co.uk is a holding page, not a shop site. Other businesses use similar names. These six are sketches for this preview. Pick one and the header keeps it in this browser.</p>
       <div class="picker" role="group" aria-label="Header logo">
             ${picker}
       </div>
@@ -407,13 +377,13 @@ page({
 
 page({
   file: "404.html",
-  title: "Page not found — Wine & Vinyl",
+  title: "Page not found, Wine & Vinyl",
   description: "That page is not part of the Wine & Vinyl preview.",
   current: "",
   main: `
     <div class="wrap page-head prose">
-      <h1>Page not found</h1>
-      <p>That address is not part of this preview.</p>
-      <p><a class="button" href="/">Back to Wine &amp; Vinyl</a></p>
+      <h1>We haven't got that page.</h1>
+      <p>That address isn't part of this preview.</p>
+      <p><a class="button" href="/">Back to the shop window</a></p>
     </div>`,
 });
