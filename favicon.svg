@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+  <title>Wine &amp; Vinyl</title>
+  <rect width="64" height="64" rx="8" fill="#3C1219"/>
+  <circle cx="32" cy="30" r="16" fill="#141414"/>
+  <circle cx="32" cy="30" r="16.6" fill="none" stroke="#F4EBDD" stroke-width="1.2"/>
+  <circle cx="32" cy="30" r="10" fill="none" stroke="#C4BDB4" stroke-width="0.8"/>
+  <circle cx="32" cy="30" r="4.2" fill="#F4EBDD"/>
+  <circle cx="32" cy="30" r="1.5" fill="#E7B4BE"/>
+  <path d="M32 46 L32 54" stroke="#F4EBDD" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M22 56 H42" stroke="#F4EBDD" stroke-width="1.6" stroke-linecap="round"/>
+</svg>
