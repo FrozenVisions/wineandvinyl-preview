@@ -54,45 +54,51 @@
     return null;
   }
 
-  function motif(art) {
-    var ink = art.ink;
-    var accent = art.accent;
-    if (art.motif === "bands") {
-      return '<rect x="20" y="46" width="108" height="14" fill="' + ink + '"/><rect x="20" y="74" width="86" height="8" fill="' + accent + '"/><rect x="20" y="98" width="116" height="14" fill="' + ink + '"/><rect x="20" y="128" width="64" height="8" fill="' + accent + '"/>';
-    }
-    if (art.motif === "circle") {
-      return '<circle cx="74" cy="98" r="40" fill="none" stroke="' + ink + '" stroke-width="11"/><circle cx="74" cy="98" r="11" fill="' + accent + '"/>';
-    }
-    if (art.motif === "split") {
-      return '<path d="M20 16 L118 16 L20 184 Z" fill="' + ink + '"/><circle cx="86" cy="64" r="14" fill="' + accent + '"/>';
-    }
-    if (art.motif === "blocks") {
-      return '<rect x="32" y="40" width="44" height="62" fill="' + ink + '"/><rect x="84" y="78" width="38" height="70" fill="' + accent + '"/>';
-    }
-    if (art.motif === "window") {
-      return '<rect x="40" y="42" width="70" height="92" fill="none" stroke="' + ink + '" stroke-width="8"/><rect x="52" y="54" width="46" height="26" fill="' + accent + '"/>';
-    }
-    if (art.motif === "arc") {
-      return '<path d="M30 150 C 48 96, 96 92, 132 146" fill="none" stroke="' + ink + '" stroke-width="12" stroke-linecap="round"/><circle cx="78" cy="72" r="14" fill="' + accent + '"/>';
-    }
-    if (art.motif === "dots") {
-      return '<circle cx="50" cy="58" r="14" fill="' + ink + '"/><circle cx="90" cy="96" r="18" fill="' + accent + '"/><circle cx="58" cy="128" r="9" fill="' + ink + '"/>';
-    }
-    return '<rect x="30" y="118" width="26" height="48" fill="' + ink + '"/><rect x="62" y="90" width="26" height="76" fill="' + accent + '"/><rect x="94" y="62" width="26" height="104" fill="' + ink + '"/>';
+  var JACKETS = [
+    { paper: "#6B1D2A", ink: "#F3E6D0" },
+    { paper: "#1A1410", ink: "#F3E6D0" },
+    { paper: "#F4EFE4", ink: "#1A1410" },
+    { paper: "#F3E6D0", ink: "#6B1D2A" }
+  ];
+
+  function wrapWords(text, max) {
+    var words = String(text).split(" ");
+    var lines = [];
+    var line = "";
+    words.forEach(function (word) {
+      var next = line ? line + " " + word : word;
+      if (next.length > max && line) {
+        lines.push(line);
+        line = word;
+      } else {
+        line = next;
+      }
+    });
+    if (line) lines.push(line);
+    return lines.slice(0, 4);
   }
 
   function sleeve(item) {
-    var art = item.art;
-    return '<svg class="sleeve-svg" viewBox="0 0 220 200" aria-hidden="true" focusable="false">' +
-      '<rect x="18" y="16" width="136" height="168" fill="' + art.jacket + '"/>' +
-      motif(art) +
-      '<circle cx="158" cy="100" r="66" fill="#141414"/>' +
-      '<circle cx="158" cy="100" r="66.5" fill="none" stroke="#1C1214" stroke-width="1.6"/>' +
-      '<circle cx="158" cy="100" r="50" fill="none" stroke="#C4BDB4" stroke-width="1.2"/>' +
-      '<circle cx="158" cy="100" r="36" fill="none" stroke="#C4BDB4" stroke-width="1"/>' +
-      '<circle cx="158" cy="100" r="20" fill="' + art.label + '"/>' +
-      '<circle cx="158" cy="100" r="5" fill="' + art.hole + '"/>' +
-      "</svg>";
+    var index = 0;
+    for (var i = 0; i < LISTINGS.length; i++) {
+      if (LISTINGS[i].id === item.id) index = i;
+    }
+    var jacket = JACKETS[index % JACKETS.length];
+    var lines = wrapWords(item.title, 14);
+    var title = lines.map(function (line, n) {
+      return '<text x="16" y="' + (72 + n * 20) + '" fill="' + jacket.ink + '" font-family="Cabin Sketch, cursive" font-size="17">' + esc(line) + "</text>";
+    }).join("");
+    var wobble = index % 2 === 0 ? -1.4 : 1.2;
+    return '<svg class="sleeve-svg" viewBox="0 0 180 200" aria-hidden="true" focusable="false">' +
+      '<g transform="rotate(' + wobble + ' 90 100)">' +
+      '<rect x="8" y="10" width="164" height="180" fill="' + jacket.paper + '" stroke="' + jacket.ink + '" stroke-width="2.5"/>' +
+      '<path d="M18 28 H150" fill="none" stroke="' + jacket.ink + '" stroke-width="1.4" stroke-linecap="round"/>' +
+      '<text x="16" y="48" fill="' + jacket.ink + '" font-family="Special Elite, monospace" font-size="11">' + esc(item.artist) + "</text>" +
+      title +
+      '<circle cx="142" cy="158" r="22" fill="#14110F"/>' +
+      '<circle cx="142" cy="158" r="16" fill="none" stroke="#C4B49A" stroke-width="1"/>' +
+      '<circle cx="142" cy="158" r="5" fill="' + jacket.paper + '"/>' +
+      "</g></svg>";
   }
 
   function grades(item) {
