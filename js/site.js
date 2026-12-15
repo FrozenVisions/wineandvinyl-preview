@@ -51,4 +51,35 @@
       out.textContent = form.getAttribute("data-preview-message") || "Preview only. Nothing was sent.";
     });
   });
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll("[data-crate]").forEach(function (root) {
+    var track = root.querySelector(".crate-track");
+    if (!track) return;
+    root.addEventListener("click", function (event) {
+      var dir = event.target.closest("[data-crate-dir]");
+      if (!dir) return;
+      var card = track.querySelector(".crate-card");
+      var width = card ? card.getBoundingClientRect().width + 16 : 280;
+      track.scrollBy({
+        left: dir.getAttribute("data-crate-dir") === "next" ? width : -width,
+        behavior: reduce ? "auto" : "smooth"
+      });
+    });
+  });
+
+  var reveal = document.querySelectorAll("[data-reveal]");
+  if (!reveal.length) return;
+  if (reduce || !("IntersectionObserver" in window)) {
+    reveal.forEach(function (el) { el.classList.add("is-in"); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-in");
+      io.unobserve(entry.target);
+    });
+  }, { threshold: 0.2 });
+  reveal.forEach(function (el) { io.observe(el); });
 })();
