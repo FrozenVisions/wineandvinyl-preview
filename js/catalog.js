@@ -86,14 +86,14 @@
     var jacket = JACKETS[index % JACKETS.length];
     var lines = wrapWords(item.title, 14);
     var title = lines.map(function (line, n) {
-      return '<text x="16" y="' + (72 + n * 20) + '" fill="' + jacket.ink + '" font-family="Cabin Sketch, cursive" font-size="17">' + esc(line) + "</text>";
+      return '<text x="16" y="' + (72 + n * 22) + '" fill="' + jacket.ink + '" font-family="Fraunces, Fraunces Fallback, Georgia, serif" font-size="18">' + esc(line) + "</text>";
     }).join("");
     var wobble = index % 2 === 0 ? -1.4 : 1.2;
     return '<svg class="sleeve-svg" viewBox="0 0 180 200" aria-hidden="true" focusable="false">' +
       '<g transform="rotate(' + wobble + ' 90 100)">' +
       '<rect x="8" y="10" width="164" height="180" fill="' + jacket.paper + '" stroke="' + jacket.ink + '" stroke-width="2.5"/>' +
       '<path d="M18 28 H150" fill="none" stroke="' + jacket.ink + '" stroke-width="1.4" stroke-linecap="round"/>' +
-      '<text x="16" y="48" fill="' + jacket.ink + '" font-family="Special Elite, monospace" font-size="11">' + esc(item.artist) + "</text>" +
+      '<text x="16" y="48" fill="' + jacket.ink + '" font-family="Libre Baskerville, Libre Fallback, Georgia, serif" font-size="11">' + esc(item.artist) + "</text>" +
       title +
       '<circle cx="142" cy="158" r="22" fill="#14110F"/>' +
       '<circle cx="142" cy="158" r="16" fill="none" stroke="#C4B49A" stroke-width="1"/>' +

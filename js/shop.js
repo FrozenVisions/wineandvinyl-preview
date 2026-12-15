@@ -74,6 +74,7 @@
   });
 
   var params = new URLSearchParams(window.location.search);
+  var filtered = false;
   ["genre", "format", "grade"].forEach(function (name) {
     var value = params.get(name);
     if (!value) return;
@@ -81,7 +82,10 @@
     document.querySelectorAll('[data-filter="' + name + '"]').forEach(function (button) {
       if (button.getAttribute("data-value") === value) match = true;
     });
-    if (match) setPressed(name, value);
+    if (match) {
+      setPressed(name, value);
+      filtered = true;
+    }
   });
-  render();
+  if (filtered || !grid.querySelector(".listing")) render();
 })();
