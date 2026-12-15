@@ -2,24 +2,38 @@
   var brand = window.WineVinylBrand;
   if (!brand) return;
 
+  var cache = {};
+  function load(id) {
+    if (!cache[id]) {
+      cache[id] = fetch(brand.base + "/public/logos/" + brand.files[id] + ".svg").then(function (res) {
+        return res.text();
+      });
+    }
+    return cache[id];
+  }
+
+  var ids = {};
   document.querySelectorAll("[data-logo-preview]").forEach(function (slot) {
-    var id = slot.getAttribute("data-logo-preview");
-    if (!brand.logos[id]) return;
-    slot.innerHTML = brand.logos[id];
-    var svg = slot.querySelector("svg");
-    if (!svg) return;
-    svg.setAttribute("aria-hidden", "true");
-    svg.removeAttribute("role");
+    ids[slot.getAttribute("data-logo-preview")] = true;
+  });
+  Object.keys(ids).forEach(function (id) {
+    load(id).then(function (txt) {
+      document.querySelectorAll('[data-logo-preview="' + id + '"]').forEach(function (slot) {
+        slot.innerHTML = txt;
+        var svg = slot.querySelector("svg");
+        if (!svg) return;
+        svg.setAttribute("aria-hidden", "true");
+        svg.removeAttribute("role");
+      });
+    });
   });
 
   var status = document.getElementById("logo-status");
-
   function sync() {
     var id = brand.current();
     var meta = brand.meta[id];
     document.querySelectorAll("[data-pick]").forEach(function (button) {
-      var on = button.getAttribute("data-pick") === id;
-      button.setAttribute("aria-pressed", on ? "true" : "false");
+      button.setAttribute("aria-pressed", button.getAttribute("data-pick") === id ? "true" : "false");
     });
     if (status && meta) status.textContent = meta.name + " is showing in the header.";
   }

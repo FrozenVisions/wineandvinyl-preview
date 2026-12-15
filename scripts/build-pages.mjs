@@ -1,8 +1,16 @@
 import fs from "node:fs";
 import path from "node:path";
+import vm from "node:vm";
 
 const root = path.resolve(import.meta.dirname, "..");
 const SITE = "/wineandvinyl-preview";
+const sandbox = { window: {} };
+vm.createContext(sandbox);
+vm.runInContext(fs.readFileSync(path.join(root, "js", "catalog.js"), "utf8"), sandbox);
+const cards = sandbox.window.WV.LISTINGS
+  .map((item) => sandbox.window.WV.cardHTML(item))
+  .join("\n")
+  .replaceAll(SITE, "");
 
 const navItems = [
   ["shop", "/shop/", "Shop"],
@@ -15,7 +23,7 @@ function page({ file, title, description, current, main, scripts = [] }) {
   const nav = navItems.map(([id, href, label]) =>
     `<a href="${href}"${current === id ? ' aria-current="page"' : ""}>${label}</a>`).join("\n          ");
   const scriptTags = ["/js/brand.js", ...scripts, "/js/site.js"]
-    .map((src) => `  <script src="${src}"></script>`)
+    .map((src) => `  <script src="${src}" defer></script>`)
     .join("\n");
   const html = `<!DOCTYPE html>
 <html lang="en-GB">
@@ -23,10 +31,11 @@ function page({ file, title, description, current, main, scripts = [] }) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#6B1D2A">
+  <meta name="theme-color" content="#120d0e">
   <title>${title}</title>
   <meta name="description" content="${description}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/fraunces-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
@@ -37,7 +46,7 @@ function page({ file, title, description, current, main, scripts = [] }) {
   <header class="site-header">
     <div class="wrap header-row">
       <a class="brand" href="/" aria-label="Wine and Vinyl, home">
-        <span class="brand-logo" data-logo-mount><span class="brand-fallback">Wine &amp; Vinyl</span></span>
+        <img data-logo-img src="/public/logos/01-glass-and-groove.svg" alt="" width="176" height="50">
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
         <span class="nav-toggle-icon" aria-hidden="true"></span>
@@ -88,82 +97,154 @@ ${scriptTags}
   console.log("wrote", file);
 }
 
-const RULE = `<svg class="rule" viewBox="0 0 220 14" width="180" height="12" aria-hidden="true"><path d="M2 8 C 28 3, 46 12, 78 7 S 130 2, 168 9 S 200 12, 218 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+const SCENE = `<svg width="680" height="520" aria-hidden="true" class="scene" viewBox="0 0 680 520"><path fill="#6b1d2a" d="m7.838 93.675 166.365-23.381 38.787 232.868-166.365 23.381Z"/><path fill="none" stroke="#f4ead8" stroke-width="1.5" d="m37.172 129.945 114.87-16.144"/><path fill="none" stroke="#f4ead8" stroke-linecap="round" stroke-width="7" d="m42.46 167.576 97.047-13.64m-92.872 43.348 79.222-11.134"/><ellipse cx="268" cy="452" fill="#1a1210" rx="168" ry="10"/><path fill="#2a1c18" d="M92 418h352v18H92z"/><path fill="#c6a15b" d="M118 436h16v26h-16zm282 0h16v26h-16z"/><g class="spin"><path fill="#0c0a09" d="M268 62c92-4 168 62 172 168 4 108-70 176-172 172-110 4-182-70-178-172-4-108 86-164 178-168"/><circle cx="268" cy="230" r="158" fill="none" stroke="#c6a15b" stroke-width="3"/><circle cx="268" cy="230" r="146" fill="none" stroke="#3d342e" stroke-width="8"/><circle cx="268" cy="230" r="124" fill="none" stroke="#241c18" stroke-width="2"/><circle cx="268" cy="230" r="108" fill="none" stroke="#3d342e" stroke-width="6"/><circle cx="268" cy="230" r="90" fill="none" stroke="#241c18" stroke-width="2"/><circle cx="268" cy="230" r="74" fill="none" stroke="#3d342e" stroke-width="5"/><path fill="none" stroke="#f4ead8" stroke-linecap="round" stroke-width="4" d="M150 150a130 130 0 0 1 196-28" class="glint" opacity=".34"/><path fill="none" stroke="#f4ead8" stroke-linecap="round" stroke-width="2" d="M168 292a96 96 0 0 0 150 36" class="glint" opacity=".16"/><circle cx="268" cy="230" r="52" fill="#f4ead8"/><path fill="none" stroke="#120d0e" stroke-width="1.8" d="M256 210h24c1 16-5 28-12 36-7-8-13-20-12-36z"/><path fill="none" stroke="#120d0e" stroke-linecap="round" stroke-width="1.7" d="M268 246v16m-14 0h28"/><circle cx="268" cy="218" r="4" fill="#6b1d2a"/><circle cx="268" cy="230" r="3.5" fill="#120d0e"/></g><circle cx="455" cy="108" r="16" fill="#1a1412" stroke="#c6a15b" stroke-width="2.5"/><path fill="none" stroke="#c6a15b" stroke-linecap="round" stroke-width="6" d="M455 108c-28 34-62 70-98 96"/><path fill="none" stroke="#e7d3a1" stroke-linecap="round" stroke-width="4" d="m357 204-18 10"/><g class="glass"><path fill="#1c1416" stroke="#f4ead8" stroke-width="2.6" d="M518 118h92c3 58-16 108-46 132-30-24-49-74-46-132z"/><path fill="#6b1d2a" d="M534 176h60c1 28-10 52-30 66-20-14-31-38-30-66"/><ellipse cx="564" cy="186" fill="#8d2a38" class="swirl" rx="24" ry="8"/><path fill="none" stroke="#f4ead8" stroke-linecap="round" stroke-width="1.6" d="M544 188c8-8 20 8 36-2" class="swirl" opacity=".7"/><path fill="none" stroke="#f4ead8" stroke-width="1.8" d="M530 140c14 28 12 64 6 92" opacity=".55"/><path fill="none" stroke="#f4ead8" stroke-width="3.2" d="M564 250v78"/><path fill="none" stroke="#f4ead8" stroke-linecap="round" stroke-width="3.2" d="M524 332c26 18 54 18 80 0"/></g></svg>`;
 
 const hero = `
-    <section class="window wrap">
-      <div class="sign">
-        <p class="stamp">Example shop</p>
-        <h1>We're a small shop in Somerset.</h1>
-        ${RULE}
-        <p>Just the two of us. Second-hand vinyl, from the shop and online.</p>
-        <p>We only put out records at VG+ and above.</p>
-        <p class="sign-links">
-          <a class="button" href="/shop/">See the racks</a>
-          <a class="button button-ghost" href="/sell/">Sell us records</a>
-        </p>
-      </div>
-      <div class="sleeve-stack" aria-hidden="true">
-        <div class="fake-sleeve wine"><span>Staff copy</span><strong>blank</strong></div>
-        <div class="fake-sleeve ink"><span>New in</span><strong>empty</strong></div>
-        <div class="fake-sleeve cream"><span>Example</span><strong>not stock</strong></div>
-      </div>
-    </section>
-    <section class="wrap shelves" aria-labelledby="genres-heading">
-      <h2 id="genres-heading">What we'll stock</h2>
-      ${RULE}
-      <ul class="genre-scatter">
-        <li><a href="/shop/?genre=Rock">Rock</a></li>
-        <li><a href="/shop/?genre=Indie">Indie</a></li>
-        <li><a href="/shop/?genre=Alternative">Alternative</a></li>
-        <li><a href="/shop/?genre=Britpop">Britpop</a></li>
-        <li><a href="/shop/?genre=Soul">Soul</a></li>
-        <li><a href="/shop/?genre=Classic%20pop">Classic pop</a></li>
-      </ul>
-    </section>
-    <section class="pinboard wrap" aria-label="Notes from the shop">
-      <article class="note note-pick">
-        <p class="tape" aria-hidden="true"></p>
-        <h2>Staff picks this week</h2>
-        <p>Nothing on the shelf yet. When we open, this card will be a record one of us actually likes. For now it's blank.</p>
-      </article>
-      <article class="chalk">
-        <h2>New in the racks</h2>
-        <p>Crates are still empty. Example records are on the shop page so you can see the layout.</p>
-        <p><a href="/shop/">Shop page</a></p>
-      </article>
-      <article class="note note-grade">
-        <h2>How we grade</h2>
-        <p>We only put out records at VG+ and above. We use a Goldmine-style scale, in our own words.</p>
-        <p>Mint means unplayed. Near Mint has barely been handled and plays cleanly. Very Good Plus has been played and looked after. Light scuffs are fine. Ticks stay in the background and the record does not skip. The sleeve can have a bit of ring-wear or a small crease, and it should still be complete.</p>
-        <p>Anything below that, we don't sell.</p>
-      </article>
-      <article class="note note-visit">
-        <p class="tape" aria-hidden="true"></p>
-        <h2>The shop</h2>
-        <p>We're in Somerset. The address isn't up yet.</p>
-        <dl class="facts">
-          <div><dt>Address</dt><dd>Shop address coming soon</dd></div>
-          <div><dt>Opening hours</dt><dd>Opening hours coming soon</dd></div>
-          <div><dt>Phone</dt><dd>Phone coming soon</dd></div>
-        </dl>
-        <p><a href="/about/">A bit more about us</a></p>
-      </article>
-    </section>
-    <section class="wrap list-note" aria-labelledby="list-heading">
-      <h2 id="list-heading">Want a note when we've actually got records?</h2>
-      <p>Leave an email. This box is part of the preview and does not send.</p>
-      <form data-preview-form data-preview-message="Preview only. This signup does not send.">
-        <div class="signup">
-          <div>
-            <label for="list-email">Email address</label>
-            <input id="list-email" name="email" type="email" autocomplete="email" required>
+    <section class="hero cellar">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Somerset</p>
+          <h1>Put a record on.</h1>
+          <p class="lede">We're a small shop in Somerset. Just the two of us. Second-hand vinyl, from the shop and online.</p>
+          <p>We only put out records at VG+ and above.</p>
+          <div class="hero-actions">
+            <a class="button" href="/shop/">See the racks</a>
+            <a class="button button-ghost" href="/sell/">Sell us records</a>
           </div>
-          <button class="button" type="submit">Leave it with us</button>
         </div>
-        <p class="form-note">Preview only. This form does not send.</p>
-        <p class="form-result" data-preview-result hidden></p>
-      </form>
+        ${SCENE}
+      </div>
+    </section>
+    <section class="band">
+      <div class="wrap story-grid">
+        <h2>Just the two of us, in Somerset.</h2>
+        <div>
+          <p class="lede">A real shop, and a site. Rock, indie, alternative, Britpop, soul and classic pop.</p>
+          <p>The records on this page are examples, so you can see the layout. Nothing here is for sale yet.</p>
+          <p class="pull"><strong>Staff picks this week</strong> Blank. When we open, one of us will write a record we actually like here.</p>
+        </div>
+      </div>
+    </section>
+    <section class="band band-follow" aria-labelledby="sleeve-heading">
+      <div class="wrap">
+        <h2 id="sleeve-heading">Out of the sleeve.</h2>
+        <p class="lede">Example sleeves. Not our stock.</p>
+        <div class="sleeve-row">
+          <article class="jacket wine" data-reveal>
+            <div class="jacket-disc" aria-hidden="true"></div>
+            <div class="jacket-sleeve"><span>Example</span><strong>Morning Glory</strong></div>
+          </article>
+          <article class="jacket ink" data-reveal>
+            <div class="jacket-disc" aria-hidden="true"></div>
+            <div class="jacket-sleeve"><span>Example</span><strong>What's Going On</strong></div>
+          </article>
+          <article class="jacket paper" data-reveal>
+            <div class="jacket-disc" aria-hidden="true"></div>
+            <div class="jacket-sleeve"><span>Example</span><strong>Parklife</strong></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="band cellar" aria-labelledby="crate-heading">
+      <div class="wrap" data-crate>
+        <div class="crate-head">
+          <div>
+            <h2 id="crate-heading">Dig the crates.</h2>
+            <p class="lede">Famous records in the styles we'll stock. Example prices. Flick through.</p>
+          </div>
+          <div class="crate-nav">
+            <button type="button" data-crate-dir="prev" aria-label="Previous records">←</button>
+            <button type="button" data-crate-dir="next" aria-label="Next records">→</button>
+          </div>
+        </div>
+        <div class="crate-track">
+          <a class="crate-card wine" href="/record/?id=oasis-morning-glory"><p class="flag">Example</p><div><p>Oasis</p><h3>(What's the Story) Morning Glory?</h3></div><p>LP · Example price £32</p></a>
+          <a class="crate-card ink" href="/record/?id=blur-parklife"><p class="flag">Example</p><div><p>Blur</p><h3>Parklife</h3></div><p>LP · Example price £26</p></a>
+          <a class="crate-card paper" href="/record/?id=marvin-whats-going-on"><p class="flag">Example</p><div><p>Marvin Gaye</p><h3>What's Going On</h3></div><p>LP · Example price £38</p></a>
+          <a class="crate-card wine" href="/record/?id=smiths-queen-is-dead"><p class="flag">Example</p><div><p>The Smiths</p><h3>The Queen Is Dead</h3></div><p>LP · Example price £36</p></a>
+          <a class="crate-card ink" href="/record/?id=radiohead-ok-computer"><p class="flag">Example</p><div><p>Radiohead</p><h3>OK Computer</h3></div><p>LP · Example price £45</p></a>
+          <a class="crate-card paper" href="/record/?id=fleetwood-rumours"><p class="flag">Example</p><div><p>Fleetwood Mac</p><h3>Rumours</h3></div><p>LP · Example price £34</p></a>
+          <a class="crate-card wine" href="/record/?id=pixies-doolittle"><p class="flag">Example</p><div><p>Pixies</p><h3>Doolittle</h3></div><p>LP · Example price £30</p></a>
+          <a class="crate-card ink" href="/record/?id=aretha-never-loved"><p class="flag">Example</p><div><p>Aretha Franklin</p><h3>I Never Loved a Man the Way I Love You</h3></div><p>LP · Example price £27</p></a>
+        </div>
+      </div>
+    </section>
+    <section class="band" aria-labelledby="racks-heading">
+      <div class="wrap">
+        <h2 id="racks-heading">Six crates.</h2>
+        <p class="lede">The styles we'll stock.</p>
+        <div class="racks">
+          <a href="/shop/?genre=Rock">Rock</a>
+          <a href="/shop/?genre=Indie">Indie</a>
+          <a href="/shop/?genre=Alternative">Alternative</a>
+          <a href="/shop/?genre=Britpop">Britpop</a>
+          <a href="/shop/?genre=Soul">Soul</a>
+          <a href="/shop/?genre=Classic%20pop">Classic pop</a>
+        </div>
+      </div>
+    </section>
+    <section class="band cellar" aria-labelledby="pour-heading">
+      <div class="wrap">
+        <h2 id="pour-heading">Pour and play.</h2>
+        <p class="lede">An example for this page: a record, and a glass beside it. We don't serve wine. This is not a menu.</p>
+        <div class="pairings">
+          <article class="pairing">
+            <div class="pairing-mark" aria-hidden="true"><span class="mini-glass"></span><span class="mini-disc"></span></div>
+            <p class="ex">Example only</p>
+            <h3>What's Going On</h3>
+            <p>Marvin Gaye, 1971. A glass of red beside the sleeve.</p>
+          </article>
+          <article class="pairing">
+            <div class="pairing-mark" aria-hidden="true"><span class="mini-glass"></span><span class="mini-disc"></span></div>
+            <p class="ex">Example only</p>
+            <h3>The Queen Is Dead</h3>
+            <p>The Smiths, 1986. Something dry.</p>
+          </article>
+          <article class="pairing">
+            <div class="pairing-mark" aria-hidden="true"><span class="mini-glass"></span><span class="mini-disc"></span></div>
+            <p class="ex">Example only</p>
+            <h3>Parklife</h3>
+            <p>Blur, 1994. A brighter glass.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="band">
+      <div class="wrap split">
+        <div>
+          <h2>How we grade.</h2>
+          <p>We only put out records at VG+ and above. We use a Goldmine-style scale, in our own words.</p>
+          <p>Mint means unplayed. Near Mint has barely been handled and plays cleanly. Very Good Plus has been played and looked after. Light scuffs are fine. Ticks stay in the background and the record does not skip. The sleeve can have a bit of ring-wear or a small crease, and it should still be complete.</p>
+          <p>Anything below that, we don't sell.</p>
+        </div>
+        <div>
+          <h2>The shop is in Somerset.</h2>
+          <p>The address isn't up yet.</p>
+          <dl class="facts">
+            <div><dt>Address</dt><dd>Shop address coming soon</dd></div>
+            <div><dt>Opening hours</dt><dd>Opening hours coming soon</dd></div>
+            <div><dt>Phone</dt><dd>Phone coming soon</dd></div>
+          </dl>
+          <p><a href="/about/">A bit more about us</a></p>
+        </div>
+      </div>
+    </section>
+    <section class="band band-follow" aria-labelledby="list-heading">
+      <div class="wrap">
+        <h2 id="list-heading">Want a note when the crates are real?</h2>
+        <p>Leave an email. This box is part of the preview and does not send.</p>
+        <form data-preview-form data-preview-message="Preview only. This signup does not send.">
+          <div class="signup">
+            <div>
+              <label for="list-email">Email address</label>
+              <input id="list-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <button class="button" type="submit">Leave it with us</button>
+          </div>
+          <p class="form-note">Preview only. This form does not send.</p>
+          <p class="form-result" data-preview-result hidden></p>
+        </form>
+      </div>
     </section>
 `;
 
@@ -217,13 +298,15 @@ page({
   scripts: ["/js/catalog.js", "/js/shop.js"],
   main: `
     <div class="wrap page-head">
-      <p class="stamp">Examples</p>
+      <p class="eyebrow">Examples</p>
       <h1>The racks</h1>
       <p>These are example listings of well-known records in the styles we'll stock. They are not our copies. The prices are examples. The sleeves are stock cards we drew, not the real covers.</p>
       ${filters}
-      <p id="result-count" class="result-count" aria-live="polite"></p>
+      <p id="result-count" class="result-count" aria-live="polite">Showing 16 example listings.</p>
       <p id="added-status" class="visually-hidden" role="status"></p>
-      <div id="shop-grid" class="listing-grid"></div>
+      <div id="shop-grid" class="listing-grid">
+${cards}
+      </div>
     </div>`,
 });
 
@@ -248,7 +331,7 @@ page({
   scripts: ["/js/catalog.js", "/js/basket.js"],
   main: `
     <div class="wrap page-head">
-      <p class="stamp">Preview</p>
+      <p class="eyebrow">Preview</p>
       <h1>Basket</h1>
       <p>You can't pay for anything here. This list stays in this browser, on this device.</p>
       <p id="added-status" class="visually-hidden" role="status"></p>
@@ -263,7 +346,7 @@ page({
   current: "sell",
   main: `
     <div class="wrap page-head prose">
-      <p class="stamp">Not sent</p>
+      <p class="eyebrow">Preview</p>
       <h1>Sell us your records</h1>
       <p>We're a small shop in Somerset. Just the two of us. If your records are VG+ or better, and they're rock, indie, alternative, Britpop, soul or classic pop, tell us what you've got.</p>
       <p>This form does not send. Nobody gets it. It's here so you can see the page.</p>
@@ -298,7 +381,7 @@ page({
   current: "about",
   main: `
     <div class="wrap page-head prose">
-      <p class="stamp">Somerset</p>
+      <p class="eyebrow">Somerset</p>
       <h1>About the shop</h1>
       <p>We're a couple starting a second-hand record shop in Somerset. We'll sell online and from a real shop.</p>
       <h2>What goes on the shelf</h2>
@@ -334,7 +417,7 @@ const picker = logos.map(([id, , , name]) =>
 
 const options = logos.map(([id, num, file, name, description]) => `
       <section class="logo-option" id="${id}" aria-labelledby="${id}-title">
-        <p class="stamp">${num}</p>
+        <p class="eyebrow">${num}</p>
         <h2 id="${id}-title">${name}</h2>
         <p>${description}</p>
         <p><button type="button" class="button" data-pick="${id}">Use this logo</button></p>
@@ -345,9 +428,7 @@ const options = logos.map(([id, num, file, name, description]) => `
         <div class="stages">
           <figure class="stage stage-light">
             <figcaption>On paper</figcaption>
-            <div class="stage-art" data-logo-preview="${id}">
-              <img src="/public/logos/${file}.svg" alt="">
-            </div>
+            <img src="/public/logos/${file}.svg" alt="${name.replaceAll("&amp;", "and")} logo" width="620" height="176">
           </figure>
           <figure class="stage stage-dark">
             <figcaption>On wine</figcaption>
@@ -364,7 +445,7 @@ page({
   scripts: ["/js/logos-page.js"],
   main: `
     <div class="wrap page-head">
-      <p class="stamp">Sketches</p>
+      <p class="eyebrow">Sketches</p>
       <h1>Six tries at a logo</h1>
       <p class="prose">We looked for a logo for this Somerset shop and didn't find one. wineandvinyl.co.uk is a holding page, not a shop site. Other businesses use similar names. These six are sketches for this preview. Pick one and the header keeps it in this browser.</p>
       <div class="picker" role="group" aria-label="Header logo">

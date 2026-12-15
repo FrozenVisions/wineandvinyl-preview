@@ -8,7 +8,7 @@
   var missing = Boolean(requested) && !item;
   if (!item) item = window.WV.find("oasis-morning-glory");
   root.innerHTML = window.WV.productHTML(item, missing);
-  document.title = item.title + " — Wine & Vinyl";
+  document.title = item.title + ", Wine & Vinyl";
 
   root.addEventListener("click", function (event) {
     var add = event.target.closest("[data-add]");
