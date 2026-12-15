@@ -29,4 +29,4 @@ npm run logos
 
 ## Placeholders
 
-Address, opening hours, phone, map, stock, prices, grades, sleeve art, the newsletter and the sell form are placeholders. Listings are labelled example records.
+Address, opening hours, phone, map, stock, prices, grades, the newsletter and the sell form are placeholders. Listings are labelled example records. Sleeve images are real covers from the Cover Art Archive, saved in `public/covers/` and shown as examples, not this shop's stock.

@@ -92,12 +92,22 @@ ${scriptTags}
 `;
   const dest = path.join(root, file);
   fs.mkdirSync(path.dirname(dest), { recursive: true });
-  const published = html.replaceAll('href="/', `href="${SITE}/`).replaceAll('src="/', `src="${SITE}/`);
+  const published = html
+    .replaceAll('href="/', `href="${SITE}/`)
+    .replaceAll('srcset="/', `srcset="${SITE}/`)
+    .replaceAll('src="/', `src="${SITE}/`)
+    .replaceAll(', /public/covers/', `, ${SITE}/public/covers/`);
   fs.writeFileSync(dest, published);
   console.log("wrote", file);
 }
 
-const SCENE = `<svg width="680" height="520" aria-hidden="true" class="scene" viewBox="0 0 680 520"><path fill="#6b1d2a" d="m7.838 93.675 166.365-23.381 38.787 232.868-166.365 23.381Z"/><path fill="none" stroke="#f4ead8" stroke-width="1.5" d="m37.172 129.945 114.87-16.144"/><path fill="none" stroke="#f4ead8" stroke-linecap="round" stroke-width="7" d="m42.46 167.576 97.047-13.64m-92.872 43.348 79.222-11.134"/><ellipse cx="268" cy="452" fill="#1a1210" rx="168" ry="10"/><path fill="#2a1c18" d="M92 418h352v18H92z"/><path fill="#c6a15b" d="M118 436h16v26h-16zm282 0h16v26h-16z"/><g class="spin"><path fill="#0c0a09" d="M268 62c92-4 168 62 172 168 4 108-70 176-172 172-110 4-182-70-178-172-4-108 86-164 178-168"/><circle cx="268" cy="230" r="158" fill="none" stroke="#c6a15b" stroke-width="3"/><circle cx="268" cy="230" r="146" fill="none" stroke="#3d342e" stroke-width="8"/><circle cx="268" cy="230" r="124" fill="none" stroke="#241c18" stroke-width="2"/><circle cx="268" cy="230" r="108" fill="none" stroke="#3d342e" stroke-width="6"/><circle cx="268" cy="230" r="90" fill="none" stroke="#241c18" stroke-width="2"/><circle cx="268" cy="230" r="74" fill="none" stroke="#3d342e" stroke-width="5"/><path fill="none" stroke="#f4ead8" stroke-linecap="round" stroke-width="4" d="M150 150a130 130 0 0 1 196-28" class="glint" opacity=".34"/><path fill="none" stroke="#f4ead8" stroke-linecap="round" stroke-width="2" d="M168 292a96 96 0 0 0 150 36" class="glint" opacity=".16"/><circle cx="268" cy="230" r="52" fill="#f4ead8"/><path fill="none" stroke="#120d0e" stroke-width="1.8" d="M256 210h24c1 16-5 28-12 36-7-8-13-20-12-36z"/><path fill="none" stroke="#120d0e" stroke-linecap="round" stroke-width="1.7" d="M268 246v16m-14 0h28"/><circle cx="268" cy="218" r="4" fill="#6b1d2a"/><circle cx="268" cy="230" r="3.5" fill="#120d0e"/></g><circle cx="455" cy="108" r="16" fill="#1a1412" stroke="#c6a15b" stroke-width="2.5"/><path fill="none" stroke="#c6a15b" stroke-linecap="round" stroke-width="6" d="M455 108c-28 34-62 70-98 96"/><path fill="none" stroke="#e7d3a1" stroke-linecap="round" stroke-width="4" d="m357 204-18 10"/><g class="glass"><path fill="#1c1416" stroke="#f4ead8" stroke-width="2.6" d="M518 118h92c3 58-16 108-46 132-30-24-49-74-46-132z"/><path fill="#6b1d2a" d="M534 176h60c1 28-10 52-30 66-20-14-31-38-30-66"/><ellipse cx="564" cy="186" fill="#8d2a38" class="swirl" rx="24" ry="8"/><path fill="none" stroke="#f4ead8" stroke-linecap="round" stroke-width="1.6" d="M544 188c8-8 20 8 36-2" class="swirl" opacity=".7"/><path fill="none" stroke="#f4ead8" stroke-width="1.8" d="M530 140c14 28 12 64 6 92" opacity=".55"/><path fill="none" stroke="#f4ead8" stroke-width="3.2" d="M564 250v78"/><path fill="none" stroke="#f4ead8" stroke-linecap="round" stroke-width="3.2" d="M524 332c26 18 54 18 80 0"/></g></svg>`;
+function coverTag(id, { eager = false, alt = "", sizes, large = false, cls = "cover" } = {}) {
+  const size = large ? "500" : "300";
+  const file = `/public/covers/${id}`;
+  return `<img class="${cls}" src="${file}-${size}.webp" srcset="${file}-300.webp 300w, ${file}-500.webp 500w" sizes="${sizes}" width="${size}" height="${size}" alt="${alt}" loading="${eager ? "eager" : "lazy"}" decoding="async">`;
+}
+
+const SCENE = `<svg width="680" height="520" aria-hidden="true" class="scene" viewBox="0 0 680 520"><ellipse cx="268" cy="452" fill="#1a1210" rx="168" ry="10"/><path fill="#2a1c18" d="M92 418h352v18H92z"/><path fill="#c6a15b" d="M118 436h16v26h-16zm282 0h16v26h-16z"/><g class="spin"><path fill="#0c0a09" d="M268 62c92-4 168 62 172 168 4 108-70 176-172 172-110 4-182-70-178-172-4-108 86-164 178-168"/><circle cx="268" cy="230" r="158" fill="none" stroke="#c6a15b" stroke-width="3"/><circle cx="268" cy="230" r="146" fill="none" stroke="#3d342e" stroke-width="8"/><circle cx="268" cy="230" r="124" fill="none" stroke="#241c18" stroke-width="2"/><circle cx="268" cy="230" r="108" fill="none" stroke="#3d342e" stroke-width="6"/><circle cx="268" cy="230" r="90" fill="none" stroke="#241c18" stroke-width="2"/><circle cx="268" cy="230" r="74" fill="none" stroke="#3d342e" stroke-width="5"/><path fill="none" stroke="#f4ead8" stroke-linecap="round" stroke-width="4" d="M150 150a130 130 0 0 1 196-28" class="glint" opacity=".34"/><path fill="none" stroke="#f4ead8" stroke-linecap="round" stroke-width="2" d="M168 292a96 96 0 0 0 150 36" class="glint" opacity=".16"/><circle cx="268" cy="230" r="52" fill="#f4ead8"/><path fill="none" stroke="#120d0e" stroke-width="1.8" d="M256 210h24c1 16-5 28-12 36-7-8-13-20-12-36z"/><path fill="none" stroke="#120d0e" stroke-linecap="round" stroke-width="1.7" d="M268 246v16m-14 0h28"/><circle cx="268" cy="218" r="4" fill="#6b1d2a"/><circle cx="268" cy="230" r="3.5" fill="#120d0e"/></g><circle cx="455" cy="108" r="16" fill="#1a1412" stroke="#c6a15b" stroke-width="2.5"/><path fill="none" stroke="#c6a15b" stroke-linecap="round" stroke-width="6" d="M455 108c-28 34-62 70-98 96"/><path fill="none" stroke="#e7d3a1" stroke-linecap="round" stroke-width="4" d="m357 204-18 10"/><g class="glass"><path fill="#1c1416" stroke="#f4ead8" stroke-width="2.6" d="M518 118h92c3 58-16 108-46 132-30-24-49-74-46-132z"/><path fill="#6b1d2a" d="M534 176h60c1 28-10 52-30 66-20-14-31-38-30-66"/><ellipse cx="564" cy="186" fill="#8d2a38" class="swirl" rx="24" ry="8"/><path fill="none" stroke="#f4ead8" stroke-linecap="round" stroke-width="1.6" d="M544 188c8-8 20 8 36-2" class="swirl" opacity=".7"/><path fill="none" stroke="#f4ead8" stroke-width="1.8" d="M530 140c14 28 12 64 6 92" opacity=".55"/><path fill="none" stroke="#f4ead8" stroke-width="3.2" d="M564 250v78"/><path fill="none" stroke="#f4ead8" stroke-linecap="round" stroke-width="3.2" d="M524 332c26 18 54 18 80 0"/></g></svg>`;
 
 const hero = `
     <section class="hero cellar">
@@ -112,7 +122,10 @@ const hero = `
             <a class="button button-ghost" href="/sell/">Sell us records</a>
           </div>
         </div>
-        ${SCENE}
+        <div class="scene-wrap">
+          ${coverTag("blur-parklife", { eager: true, alt: "Example sleeve, Blur, Parklife", sizes: "(min-width: 960px) 170px, 34vw", cls: "cover hero-sleeve" })}
+          ${SCENE}
+        </div>
       </div>
     </section>
     <section class="band">
@@ -121,7 +134,13 @@ const hero = `
         <div>
           <p class="lede">A real shop, and a site. Rock, indie, alternative, Britpop, soul and classic pop.</p>
           <p>The records on this page are examples, so you can see the layout. Nothing here is for sale yet.</p>
-          <p class="pull"><strong>Staff picks this week</strong> Blank. When we open, one of us will write a record we actually like here.</p>
+          <div class="staff-pick">
+            ${coverTag("smiths-queen-is-dead", { alt: "Example cover, The Smiths, The Queen Is Dead", sizes: "120px" })}
+            <div>
+              <p><strong>Staff picks this week</strong></p>
+              <p>Example only. When we open, one of us will write a record we actually like here. This cover is not that pick.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -130,17 +149,17 @@ const hero = `
         <h2 id="sleeve-heading">Out of the sleeve.</h2>
         <p class="lede">Example sleeves. Not our stock.</p>
         <div class="sleeve-row">
-          <article class="jacket wine" data-reveal>
+          <article class="jacket" data-reveal>
             <div class="jacket-disc" aria-hidden="true"></div>
-            <div class="jacket-sleeve"><span>Example</span><strong>Morning Glory</strong></div>
+            <div class="jacket-sleeve">${coverTag("oasis-morning-glory", { alt: "Example cover, Oasis, (What's the Story) Morning Glory?", sizes: "(min-width: 960px) 220px, 70vw" })}</div>
           </article>
-          <article class="jacket ink" data-reveal>
+          <article class="jacket" data-reveal>
             <div class="jacket-disc" aria-hidden="true"></div>
-            <div class="jacket-sleeve"><span>Example</span><strong>What's Going On</strong></div>
+            <div class="jacket-sleeve">${coverTag("marvin-whats-going-on", { alt: "Example cover, Marvin Gaye, What's Going On", sizes: "(min-width: 960px) 220px, 70vw" })}</div>
           </article>
-          <article class="jacket paper" data-reveal>
+          <article class="jacket" data-reveal>
             <div class="jacket-disc" aria-hidden="true"></div>
-            <div class="jacket-sleeve"><span>Example</span><strong>Parklife</strong></div>
+            <div class="jacket-sleeve">${coverTag("blur-parklife", { alt: "Example cover, Blur, Parklife", sizes: "(min-width: 960px) 220px, 70vw" })}</div>
           </article>
         </div>
       </div>
@@ -158,14 +177,14 @@ const hero = `
           </div>
         </div>
         <div class="crate-track">
-          <a class="crate-card wine" href="/record/?id=oasis-morning-glory"><p class="flag">Example</p><div><p>Oasis</p><h3>(What's the Story) Morning Glory?</h3></div><p>LP · Example price £32</p></a>
-          <a class="crate-card ink" href="/record/?id=blur-parklife"><p class="flag">Example</p><div><p>Blur</p><h3>Parklife</h3></div><p>LP · Example price £26</p></a>
-          <a class="crate-card paper" href="/record/?id=marvin-whats-going-on"><p class="flag">Example</p><div><p>Marvin Gaye</p><h3>What's Going On</h3></div><p>LP · Example price £38</p></a>
-          <a class="crate-card wine" href="/record/?id=smiths-queen-is-dead"><p class="flag">Example</p><div><p>The Smiths</p><h3>The Queen Is Dead</h3></div><p>LP · Example price £36</p></a>
-          <a class="crate-card ink" href="/record/?id=radiohead-ok-computer"><p class="flag">Example</p><div><p>Radiohead</p><h3>OK Computer</h3></div><p>LP · Example price £45</p></a>
-          <a class="crate-card paper" href="/record/?id=fleetwood-rumours"><p class="flag">Example</p><div><p>Fleetwood Mac</p><h3>Rumours</h3></div><p>LP · Example price £34</p></a>
-          <a class="crate-card wine" href="/record/?id=pixies-doolittle"><p class="flag">Example</p><div><p>Pixies</p><h3>Doolittle</h3></div><p>LP · Example price £30</p></a>
-          <a class="crate-card ink" href="/record/?id=aretha-never-loved"><p class="flag">Example</p><div><p>Aretha Franklin</p><h3>I Never Loved a Man the Way I Love You</h3></div><p>LP · Example price £27</p></a>
+          <a class="crate-card" href="/record/?id=oasis-morning-glory">${coverTag("oasis-morning-glory", { sizes: "(min-width: 960px) 280px, 80vw" })}<p class="flag">Example</p><div><p>Oasis</p><h3>(What's the Story) Morning Glory?</h3></div><p>LP · Example price £32</p></a>
+          <a class="crate-card" href="/record/?id=blur-parklife">${coverTag("blur-parklife", { sizes: "(min-width: 960px) 280px, 80vw" })}<p class="flag">Example</p><div><p>Blur</p><h3>Parklife</h3></div><p>LP · Example price £26</p></a>
+          <a class="crate-card" href="/record/?id=marvin-whats-going-on">${coverTag("marvin-whats-going-on", { sizes: "(min-width: 960px) 280px, 80vw" })}<p class="flag">Example</p><div><p>Marvin Gaye</p><h3>What's Going On</h3></div><p>LP · Example price £38</p></a>
+          <a class="crate-card" href="/record/?id=smiths-queen-is-dead">${coverTag("smiths-queen-is-dead", { sizes: "(min-width: 960px) 280px, 80vw" })}<p class="flag">Example</p><div><p>The Smiths</p><h3>The Queen Is Dead</h3></div><p>LP · Example price £36</p></a>
+          <a class="crate-card" href="/record/?id=radiohead-ok-computer">${coverTag("radiohead-ok-computer", { sizes: "(min-width: 960px) 280px, 80vw" })}<p class="flag">Example</p><div><p>Radiohead</p><h3>OK Computer</h3></div><p>LP · Example price £45</p></a>
+          <a class="crate-card" href="/record/?id=fleetwood-rumours">${coverTag("fleetwood-rumours", { sizes: "(min-width: 960px) 280px, 80vw" })}<p class="flag">Example</p><div><p>Fleetwood Mac</p><h3>Rumours</h3></div><p>LP · Example price £34</p></a>
+          <a class="crate-card" href="/record/?id=pixies-doolittle">${coverTag("pixies-doolittle", { sizes: "(min-width: 960px) 280px, 80vw" })}<p class="flag">Example</p><div><p>Pixies</p><h3>Doolittle</h3></div><p>LP · Example price £30</p></a>
+          <a class="crate-card" href="/record/?id=aretha-never-loved">${coverTag("aretha-never-loved", { sizes: "(min-width: 960px) 280px, 80vw" })}<p class="flag">Example</p><div><p>Aretha Franklin</p><h3>I Never Loved a Man the Way I Love You</h3></div><p>LP · Example price £27</p></a>
         </div>
       </div>
     </section>
@@ -300,7 +319,7 @@ page({
     <div class="wrap page-head">
       <p class="eyebrow">Examples</p>
       <h1>The racks</h1>
-      <p>These are example listings of well-known records in the styles we'll stock. They are not our copies. The prices are examples. The sleeves are stock cards we drew, not the real covers.</p>
+      <p>These are example listings of well-known records in the styles we'll stock. They are not our copies. The prices and grades are examples. The covers are the real sleeves, shown here as examples, not copies we have.</p>
       ${filters}
       <p id="result-count" class="result-count" aria-live="polite">Showing 16 example listings.</p>
       <p id="added-status" class="visually-hidden" role="status"></p>
@@ -399,7 +418,7 @@ page({
         </div>
       </div>
       <h2>This preview</h2>
-      <p>The listings are examples, not our stock. Prices, grades and the drawn sleeves are placeholders. Logo sketches are on the <a href="/logos/">logos page</a>.</p>
+      <p>The listings are examples, not our stock. Prices and grades are placeholders. The covers are the real sleeves, shown as examples, not copies we have. The sleeve images come from the Cover Art Archive. Logo sketches are on the <a href="/logos/">logos page</a>.</p>
     </div>`,
 });
 
