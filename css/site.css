@@ -176,7 +176,19 @@ p { margin: 0.55rem 0; }
 .hero-copy { max-width: 40rem; }
 .hero-copy .lede { max-width: 34rem; color: var(--cream); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.4rem; }
-.scene { width: 100%; height: auto; display: block; }
+.scene-wrap { position: relative; }
+.scene { position: relative; z-index: 1; width: 100%; height: auto; display: block; }
+.scene-wrap .hero-sleeve {
+  position: absolute;
+  z-index: 0;
+  width: 34%;
+  height: auto;
+  left: 1%;
+  top: 14%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  transform: rotate(-8deg);
+}
 .button, button.button {
   display: inline-flex;
   align-items: center;
@@ -222,17 +234,34 @@ p { margin: 0.55rem 0; }
   position: absolute;
   z-index: 2;
   inset: 0.4rem 7.2rem 0.4rem 0;
-  padding: 1rem 0.9rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  color: var(--cream);
+  padding: 0;
+  overflow: hidden;
+  background: #1a1410;
 }
-.jacket-sleeve span { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
-.jacket-sleeve strong { font-size: clamp(1.8rem, 3vw, 2.6rem); max-width: 10ch; }
-.jacket.wine .jacket-sleeve { background: var(--wine); }
-.jacket.ink .jacket-sleeve { background: #1c1516; }
-.jacket.paper .jacket-sleeve { background: var(--paper); color: var(--ink); border: 1px solid var(--ink); }
+.jacket-sleeve .cover {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+.staff-pick {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.staff-pick .cover { width: 7.5rem; height: 7.5rem; }
+.staff-pick p { margin: 0 0 0.55rem; }
+.staff-pick strong {
+  font-family: Fraunces, "Fraunces Fallback", Georgia, serif;
+  font-size: 1.8rem;
+  letter-spacing: -0.03em;
+  display: block;
+  line-height: 1.05;
+}
 .jacket-disc {
   position: absolute;
   z-index: 1;
@@ -272,22 +301,21 @@ p { margin: 0.55rem 0; }
 .crate-card {
   flex: 0 0 84%;
   scroll-snap-align: start;
-  min-height: 16rem;
-  padding: 1.1rem;
+  padding: 0 0 0.95rem;
   text-decoration: none;
-  color: inherit;
+  color: var(--cream);
+  background: #1c1516;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  gap: 0.35rem;
 }
-.crate-card.wine { background: var(--wine); color: var(--cream); }
-.crate-card.ink { background: #2c221c; color: var(--cream); border: 1px solid rgba(198, 161, 91, 0.55); }
-.crate-card.paper { background: var(--paper); color: var(--ink); }
-.crate-card p { margin: 0; }
-.crate-card h3 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
+.crate-card .cover { width: 100%; }
+.crate-card .flag,
+.crate-card div,
+.crate-card > p { margin: 0; padding-left: 0.9rem; padding-right: 0.9rem; }
+.crate-card h3 { font-size: clamp(1.15rem, 2.2vw, 1.45rem); line-height: 1.15; margin: 0.1rem 0 0; }
 .flag { letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.72rem; color: var(--brass); }
-.crate-card.paper .flag, .paper .flag { color: var(--wine); }
-.crate-card.wine .flag, .crate-card.ink .flag { color: #e7d3a1; }
+.crate-card .flag { color: #e7d3a1; padding-top: 0.45rem; }
 
 .racks {
   display: flex;
@@ -386,7 +414,16 @@ p { margin: 0.55rem 0; }
 .listing { background: var(--paper); border: 1px solid var(--line); padding: 0.7rem 0.7rem 1rem; }
 .listing-link { color: inherit; text-decoration: none; display: block; }
 .listing h2 { font-size: 1.45rem; line-height: 1.15; margin: 0.3rem 0; }
-.sleeve-svg { display: block; width: 100%; height: auto; }
+.cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: #1a1410;
+}
+.mini-sleeve { display: block; line-height: 0; }
+.mini-sleeve .cover { width: 72px; height: 72px; }
 .listing .flag { color: var(--wine); }
 .meta, .grades, .stock-note, .result-count, .form-note { font-size: 0.95rem; }
 .price { margin: 0.6rem 0 0; font-family: Fraunces, "Fraunces Fallback", Georgia, serif; font-size: 1.35rem; letter-spacing: -0.03em; }
@@ -476,8 +513,7 @@ textarea { min-height: 7rem; resize: vertical; }
 .site-footer :focus-visible,
 .preview-bar :focus-visible,
 .stage-dark :focus-visible,
-.crate-card.wine :focus-visible,
-.crate-card.ink :focus-visible,
+.crate-card:focus-visible,
 .racks a:focus-visible { outline-color: var(--cream); }
 
 @media (min-width: 720px) {
@@ -487,6 +523,7 @@ textarea { min-height: 7rem; resize: vertical; }
   .crate-card { flex-basis: 46%; }
   .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; }
   .basket-item { grid-template-columns: 88px 1fr auto; align-items: start; }
+  .mini-sleeve .cover { width: 88px; height: 88px; }
   .signup { grid-template-columns: 1fr auto; align-items: end; }
   .brand img { width: 176px; height: 50px; }
 }
