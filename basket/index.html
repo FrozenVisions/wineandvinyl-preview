@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#6B1D2A">
+  <meta name="theme-color" content="#120d0e">
   <title>Basket, Wine & Vinyl</title>
   <meta name="description" content="Preview basket for Wine & Vinyl. Stored in this browser only. No payment.">
   <link rel="icon" href="/wineandvinyl-preview/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/wineandvinyl-preview/fonts/fraunces-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/wineandvinyl-preview/css/site.css">
 </head>
 <body>
@@ -18,7 +19,7 @@
   <header class="site-header">
     <div class="wrap header-row">
       <a class="brand" href="/wineandvinyl-preview/" aria-label="Wine and Vinyl, home">
-        <span class="brand-logo" data-logo-mount><span class="brand-fallback">Wine &amp; Vinyl</span></span>
+        <img data-logo-img src="/wineandvinyl-preview/public/logos/01-glass-and-groove.svg" alt="" width="176" height="50">
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
         <span class="nav-toggle-icon" aria-hidden="true"></span>
@@ -36,7 +37,7 @@
   <main id="content">
 
     <div class="wrap page-head">
-      <p class="stamp">Preview</p>
+      <p class="eyebrow">Preview</p>
       <h1>Basket</h1>
       <p>You can't pay for anything here. This list stays in this browser, on this device.</p>
       <p id="added-status" class="visually-hidden" role="status"></p>
@@ -68,9 +69,9 @@
       <p class="credit">Preview by <a href="https://wholelottasites.co.uk" rel="noopener noreferrer">WholeLottaSites</a></p>
     </div>
   </footer>
-  <script src="/wineandvinyl-preview/js/brand.js"></script>
-  <script src="/wineandvinyl-preview/js/catalog.js"></script>
-  <script src="/wineandvinyl-preview/js/basket.js"></script>
-  <script src="/wineandvinyl-preview/js/site.js"></script>
+  <script src="/wineandvinyl-preview/js/brand.js" defer></script>
+  <script src="/wineandvinyl-preview/js/catalog.js" defer></script>
+  <script src="/wineandvinyl-preview/js/basket.js" defer></script>
+  <script src="/wineandvinyl-preview/js/site.js" defer></script>
 </body>
 </html>
