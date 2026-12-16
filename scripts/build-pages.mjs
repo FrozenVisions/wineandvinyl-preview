@@ -19,16 +19,10 @@ const navItems = [
   ["logos", "/logos/", "Logos"],
 ];
 
-function headerMark() {
-  const raw = fs.readFileSync(path.join(root, "public/logos/new/01-pour-lockup.svg"), "utf8");
-  const box = raw.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
-  const width = Math.round(Number(box[1]));
-  const height = Math.round(Number(box[2]));
-  return raw
-    .replace(/<title>[\s\S]*?<\/title>/, "")
-    .replace(/<desc>[\s\S]*?<\/desc>/, "")
-    .replace(/\saria-labelledby="t d"/, "")
-    .replace("<svg ", `<svg class="brand-mark" aria-hidden="true" focusable="false" width="${width}" height="${height}" `);
+function headerLockup() {
+  const word = fs.readFileSync(path.join(root, "public/logos/chosen/wordmark.svg"), "utf8")
+    .replace("<svg ", '<svg class="lockup-word" aria-hidden="true" focusable="false" width="482" height="68" ');
+  return `<span class="lockup" data-logo-slot data-shown="chosen"><img class="lockup-mark" src="/public/logos/chosen/mark-96.webp" srcset="/public/logos/chosen/mark-96.webp 110w, /public/logos/chosen/mark-192.webp 219w" sizes="48px" width="110" height="96" alt="" decoding="async">${word}</span>`;
 }
 
 function page({ file, title, description, current, main, scripts = [] }) {
@@ -46,7 +40,8 @@ function page({ file, title, description, current, main, scripts = [] }) {
   <meta name="theme-color" content="#120d0e">
   <title>${title}</title>
   <meta name="description" content="${description}">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/fonts/fraunces-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/site.css">
 </head>
@@ -57,8 +52,8 @@ function page({ file, title, description, current, main, scripts = [] }) {
   </div>
   <header class="site-header">
     <div class="wrap header-row">
-      <a class="brand" href="/" aria-label="Wine and Vinyl, home" data-kind="mark">
-        <span data-logo-slot>${headerMark()}</span>
+      <a class="brand" href="/" aria-label="Wine and Vinyl, home" data-kind="chosen">
+        ${headerLockup()}
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
         <span class="nav-toggle-icon" aria-hidden="true"></span>
@@ -108,7 +103,7 @@ ${scriptTags}
     .replaceAll('href="/', `href="${SITE}/`)
     .replaceAll('srcset="/', `srcset="${SITE}/`)
     .replaceAll('src="/', `src="${SITE}/`)
-    .replaceAll(', /public/covers/', `, ${SITE}/public/covers/`);
+    .replaceAll(', /public/', `, ${SITE}/public/`);
   fs.writeFileSync(dest, published);
   console.log("wrote", file);
 }
@@ -125,6 +120,7 @@ const hero = `
     <section class="hero cellar">
       <div class="wrap hero-grid">
         <div class="hero-copy">
+          <img class="hero-logo" src="/public/logos/chosen/full-480.webp" srcset="/public/logos/chosen/full-480.webp 480w, /public/logos/chosen/full-640.webp 640w" sizes="(min-width: 960px) 380px, 78vw" width="480" height="490" alt="Wine and Vinyl" decoding="async">
           <p class="eyebrow">Somerset</p>
           <h1>Put a record on.</h1>
           <p class="lede">We're a small shop in Somerset. Just the two of us. Second-hand vinyl, from the shop and online.</p>
@@ -457,7 +453,7 @@ function boxSize(file) {
   return { w: Math.round(w * 2), h: Math.round(h * 2) };
 }
 
-const picker = [...fresh, ...earlier].map(([id, , , name]) =>
+const picker = [["chosen", "", "", "Chosen"], ...fresh, ...earlier].map(([id, , , name]) =>
   `<button type="button" data-pick="${id}" aria-pressed="false">${name}</button>`).join("\n            ");
 
 const newOptions = fresh.map(([id, num, file, name, description]) => {
@@ -514,18 +510,32 @@ const earlierOptions = earlier.map(([id, num, file, name, description]) => `
 page({
   file: "logos/index.html",
   title: "Logo options, Wine & Vinyl",
-  description: "Three new logo options for Wine & Vinyl, plus six earlier sketches. No existing shop logo was found.",
+  description: "The chosen Wine and Vinyl logo, plus earlier options. No existing shop logo was found.",
   current: "logos",
   scripts: ["/js/logos-page.js"],
   main: `
     <div class="wrap page-head">
       <p class="eyebrow">Marks</p>
       <h1>Logo options</h1>
-      <p class="prose">We looked for a logo for this Somerset shop and didn't find one. wineandvinyl.co.uk is a holding page, not a shop site. Other businesses use similar names. The three at the top are drawn for this site. The six further down are earlier sketches. Pick one and the header keeps it in this browser.</p>
+      <p class="prose">We looked for a logo for this Somerset shop and didn't find one. wineandvinyl.co.uk is a holding page, not a shop site. Other businesses use similar names. The engraving below is the chosen logo. Pour, Bowl and Seal, and the six sketches under those, are still here to compare. Pick one and the header keeps it in this browser.</p>
       <div class="picker" role="group" aria-label="Header logo">
             ${picker}
       </div>
       <p id="logo-status" role="status"></p>
+      <section class="logo-group" aria-labelledby="chosen-logo">
+        <h2 id="chosen-logo">Chosen logo</h2>
+        <p>Wine poured from the bottle into the grooves of a record, in a gold frame, with the wordmark underneath. This is the logo in the header and on the home page.</p>
+        <p><button type="button" class="button" data-pick="chosen">Use this logo</button></p>
+        <p class="downloads">
+          <a href="/public/logos/chosen/wine-and-vinyl-engraved.webp" download>Original WebP</a>
+          <a href="/public/logos/chosen/full-640.webp" download>Full logo WebP</a>
+          <a href="/public/logos/chosen/mark-192.webp" download>Mark WebP</a>
+          <a href="/public/logos/chosen/wordmark.svg" download>Wordmark SVG</a>
+        </p>
+        <figure class="stage stage-ink chosen-stage">
+          <img src="/public/logos/chosen/full-480.webp" srcset="/public/logos/chosen/full-480.webp 480w, /public/logos/chosen/full-640.webp 640w" sizes="(min-width: 720px) 480px, 92vw" width="480" height="490" alt="Chosen Wine and Vinyl logo">
+        </figure>
+      </section>
       <section class="logo-group" aria-labelledby="new-options">
         <h2 id="new-options">New options</h2>
         ${newOptions}

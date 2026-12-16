@@ -1,8 +1,8 @@
-/* Header mark. The Pour lockup is inlined. Other choices load on demand. */
+/* Header lockup. Chosen engraving is in the page. Other choices load on demand. */
 (function () {
-  var KEY = "wv-mark";
+  var KEY = "wv-lockup";
   var BASE = "/wineandvinyl-preview";
-  var ORDER = ["pour", "bowl", "seal", "glass", "vine", "tonearm", "needle", "stamp", "cork"];
+  var ORDER = ["chosen", "pour", "bowl", "seal", "glass", "vine", "tonearm", "needle", "stamp", "cork"];
   var FILES = {
     pour: "new/01-pour-lockup",
     bowl: "new/02-bowl-lockup",
@@ -20,6 +20,7 @@
     seal: "mark"
   };
   var META = {
+    chosen: { id: "chosen", file: "chosen/wordmark", name: "Chosen", description: "The engraved record with wine poured into the grooves, in a gold frame." },
     pour: { id: "pour", file: FILES.pour, name: "Pour", description: "A record seen from above. The label is a glass of wine, and the groove is a pour." },
     bowl: { id: "bowl", file: FILES.bowl, name: "Bowl", description: "A wine glass whose bowl is a record." },
     seal: { id: "seal", file: FILES.seal, name: "Seal", description: "A W and V monogram in a brass groove ring." },
@@ -31,19 +32,26 @@
     cork: { id: "cork", file: FILES.cork, name: "Cork & Groove", description: "A wine cork seen end-on, the face cut as a record." }
   };
   function kindOf(id) {
+    if (id === "chosen") return "chosen";
     return KIND[id] || "sketch";
   }
   function current() {
     try {
       var id = localStorage.getItem(KEY);
-      if (id && FILES[id]) return id;
+      if (id === "chosen" || (id && FILES[id])) return id;
     } catch (e) {}
-    return "pour";
+    return "chosen";
   }
   function src(id) {
     return BASE + "/public/logos/" + FILES[id] + ".svg";
   }
+  function chosenMarkup(svgText) {
+    var svg = svgText.replace(/<\?xml[^>]*>\s*/, "").trim();
+    svg = svg.replace("<svg ", '<svg class="lockup-word" aria-hidden="true" focusable="false" width="482" height="68" ');
+    return '<img class="lockup-mark" src="' + BASE + '/public/logos/chosen/mark-96.webp" srcset="' + BASE + '/public/logos/chosen/mark-96.webp 110w, ' + BASE + '/public/logos/chosen/mark-192.webp 219w" sizes="48px" width="110" height="96" alt="" decoding="async">' + svg;
+  }
   function place(slot, id, txt) {
+    slot.classList.remove("lockup");
     slot.innerHTML = txt.replace(/<\?xml[^>]*>\s*/, "").trim();
     var el = slot.querySelector("svg");
     if (el) {
@@ -59,6 +67,11 @@
     }
     slot.setAttribute("data-shown", id);
   }
+  function showChosen(slot, svgText) {
+    slot.classList.add("lockup");
+    slot.innerHTML = chosenMarkup(svgText);
+    slot.setAttribute("data-shown", "chosen");
+  }
   function mount(scope) {
     var root = scope || document;
     var id = current();
@@ -66,8 +79,11 @@
       brand.setAttribute("data-kind", kindOf(id));
       var slot = brand.querySelector("[data-logo-slot]");
       if (!slot || slot.getAttribute("data-shown") === id) return;
-      if (id === "pour" && slot.querySelector("svg")) {
-        slot.setAttribute("data-shown", "pour");
+      if (id === "chosen") {
+        fetch(BASE + "/public/logos/chosen/wordmark.svg").then(function (res) { return res.text(); }).then(function (txt) {
+          if (current() !== "chosen") return;
+          showChosen(slot, txt);
+        });
         return;
       }
       fetch(src(id)).then(function (res) { return res.text(); }).then(function (txt) {
@@ -77,7 +93,7 @@
     });
   }
   function apply(id) {
-    if (!FILES[id]) return;
+    if (id !== "chosen" && !FILES[id]) return;
     try { localStorage.setItem(KEY, id); } catch (e) {}
     document.querySelectorAll("[data-logo-slot]").forEach(function (slot) {
       slot.removeAttribute("data-shown");

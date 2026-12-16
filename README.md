@@ -20,9 +20,9 @@ The basket, newsletter and sell form stay in the browser. Nothing is sent and no
 
 ## Logos
 
-The header uses Pour: a record seen from above, its label a glass of wine. Bowl and Seal are the other two options. Lockups, square marks and transparent 1200px PNGs are in `public/logos/new/`. The six earlier sketches stay in `public/logos/`. The header choice is stored in `localStorage` (`wv-mark`). The favicon is the simplified Pour mark.
+The header uses the chosen engraving: a cropped mark beside a Fraunces wordmark. The full picture is on the home page. Pour, Bowl and Seal stay in `public/logos/new/`. The six earlier sketches stay in `public/logos/`. The original engraving and the derived files are in `public/logos/chosen/`. The header choice is stored in `localStorage` (`wv-lockup`). The favicon and apple touch icon are taken from the mark.
 
-`npm run logos` redraws only the earlier sketches. The new marks and the favicon come from `node scripts/build-new-logos.mjs`.
+`npm run logos` redraws only the earlier sketches. Pour, Bowl and Seal come from `node scripts/build-new-logos.mjs`. That script also rewrites `favicon.svg`, which this site no longer uses.
 
 ## Placeholders
 
