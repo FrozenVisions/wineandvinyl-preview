@@ -20,12 +20,9 @@ The basket, newsletter and sell form stay in the browser. Nothing is sent and no
 
 ## Logos
 
-Six original hand-drawn lockups live in `public/logos/` as SVG and 1024px-wide PNG. The header choice is stored in `localStorage` (`wv-logo`). Rebuild them with:
+The header uses Pour: a record seen from above, its label a glass of wine. Bowl and Seal are the other two options. Lockups, square marks and transparent 1200px PNGs are in `public/logos/new/`. The six earlier sketches stay in `public/logos/`. The header choice is stored in `localStorage` (`wv-mark`). The favicon is the simplified Pour mark.
 
-```bash
-npm install
-npm run logos
-```
+`npm run logos` redraws only the earlier sketches. The new marks and the favicon come from `node scripts/build-new-logos.mjs`.
 
 ## Placeholders
 
