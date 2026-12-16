@@ -19,6 +19,18 @@ const navItems = [
   ["logos", "/logos/", "Logos"],
 ];
 
+function headerMark() {
+  const raw = fs.readFileSync(path.join(root, "public/logos/new/01-pour-lockup.svg"), "utf8");
+  const box = raw.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+  const width = Math.round(Number(box[1]));
+  const height = Math.round(Number(box[2]));
+  return raw
+    .replace(/<title>[\s\S]*?<\/title>/, "")
+    .replace(/<desc>[\s\S]*?<\/desc>/, "")
+    .replace(/\saria-labelledby="t d"/, "")
+    .replace("<svg ", `<svg class="brand-mark" aria-hidden="true" focusable="false" width="${width}" height="${height}" `);
+}
+
 function page({ file, title, description, current, main, scripts = [] }) {
   const nav = navItems.map(([id, href, label]) =>
     `<a href="${href}"${current === id ? ' aria-current="page"' : ""}>${label}</a>`).join("\n          ");
@@ -45,8 +57,8 @@ function page({ file, title, description, current, main, scripts = [] }) {
   </div>
   <header class="site-header">
     <div class="wrap header-row">
-      <a class="brand" href="/" aria-label="Wine and Vinyl, home">
-        <img data-logo-img src="/public/logos/01-glass-and-groove.svg" alt="" width="176" height="50">
+      <a class="brand" href="/" aria-label="Wine and Vinyl, home" data-kind="mark">
+        <span data-logo-slot>${headerMark()}</span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
         <span class="nav-toggle-icon" aria-hidden="true"></span>
@@ -107,7 +119,7 @@ function coverTag(id, { eager = false, alt = "", sizes, large = false, cls = "co
   return `<img class="${cls}" src="${file}-${size}.webp" srcset="${file}-300.webp 300w, ${file}-500.webp 500w" sizes="${sizes}" width="${size}" height="${size}" alt="${alt}" loading="${eager ? "eager" : "lazy"}" decoding="async">`;
 }
 
-const SCENE = `<svg width="680" height="520" aria-hidden="true" class="scene" viewBox="0 0 680 520"><ellipse cx="268" cy="452" fill="#1a1210" rx="168" ry="10"/><path fill="#2a1c18" d="M92 418h352v18H92z"/><path fill="#c6a15b" d="M118 436h16v26h-16zm282 0h16v26h-16z"/><g class="spin"><path fill="#0c0a09" d="M268 62c92-4 168 62 172 168 4 108-70 176-172 172-110 4-182-70-178-172-4-108 86-164 178-168"/><circle cx="268" cy="230" r="158" fill="none" stroke="#c6a15b" stroke-width="3"/><circle cx="268" cy="230" r="146" fill="none" stroke="#3d342e" stroke-width="8"/><circle cx="268" cy="230" r="124" fill="none" stroke="#241c18" stroke-width="2"/><circle cx="268" cy="230" r="108" fill="none" stroke="#3d342e" stroke-width="6"/><circle cx="268" cy="230" r="90" fill="none" stroke="#241c18" stroke-width="2"/><circle cx="268" cy="230" r="74" fill="none" stroke="#3d342e" stroke-width="5"/><path fill="none" stroke="#f4ead8" stroke-linecap="round" stroke-width="4" d="M150 150a130 130 0 0 1 196-28" class="glint" opacity=".34"/><path fill="none" stroke="#f4ead8" stroke-linecap="round" stroke-width="2" d="M168 292a96 96 0 0 0 150 36" class="glint" opacity=".16"/><circle cx="268" cy="230" r="52" fill="#f4ead8"/><path fill="none" stroke="#120d0e" stroke-width="1.8" d="M256 210h24c1 16-5 28-12 36-7-8-13-20-12-36z"/><path fill="none" stroke="#120d0e" stroke-linecap="round" stroke-width="1.7" d="M268 246v16m-14 0h28"/><circle cx="268" cy="218" r="4" fill="#6b1d2a"/><circle cx="268" cy="230" r="3.5" fill="#120d0e"/></g><circle cx="455" cy="108" r="16" fill="#1a1412" stroke="#c6a15b" stroke-width="2.5"/><path fill="none" stroke="#c6a15b" stroke-linecap="round" stroke-width="6" d="M455 108c-28 34-62 70-98 96"/><path fill="none" stroke="#e7d3a1" stroke-linecap="round" stroke-width="4" d="m357 204-18 10"/><g class="glass"><path fill="#1c1416" stroke="#f4ead8" stroke-width="2.6" d="M518 118h92c3 58-16 108-46 132-30-24-49-74-46-132z"/><path fill="#6b1d2a" d="M534 176h60c1 28-10 52-30 66-20-14-31-38-30-66"/><ellipse cx="564" cy="186" fill="#8d2a38" class="swirl" rx="24" ry="8"/><path fill="none" stroke="#f4ead8" stroke-linecap="round" stroke-width="1.6" d="M544 188c8-8 20 8 36-2" class="swirl" opacity=".7"/><path fill="none" stroke="#f4ead8" stroke-width="1.8" d="M530 140c14 28 12 64 6 92" opacity=".55"/><path fill="none" stroke="#f4ead8" stroke-width="3.2" d="M564 250v78"/><path fill="none" stroke="#f4ead8" stroke-linecap="round" stroke-width="3.2" d="M524 332c26 18 54 18 80 0"/></g></svg>`;
+const SCENE = `<svg width="680" height="520" aria-hidden="true" class="scene" viewBox="0 0 680 520"><ellipse cx="268" cy="452" fill="#1a1210" rx="168" ry="10"/><path fill="#2a1c18" d="M92 418h352v18H92z"/><path fill="#c6a15b" d="M118 436h16v26h-16zm282 0h16v26h-16z"/><g class="spin"><path fill="#0c0a09" d="M268 62c92-4 168 62 172 168 4 108-70 176-172 172-110 4-182-70-178-172-4-108 86-164 178-168"/><circle cx="268" cy="230" r="158" fill="none" stroke="#c6a15b" stroke-width="3"/><circle cx="268" cy="230" r="146" fill="none" stroke="#3d342e" stroke-width="8"/><circle cx="268" cy="230" r="124" fill="none" stroke="#241c18" stroke-width="2"/><circle cx="268" cy="230" r="108" fill="none" stroke="#3d342e" stroke-width="6"/><circle cx="268" cy="230" r="90" fill="none" stroke="#241c18" stroke-width="2"/><circle cx="268" cy="230" r="74" fill="none" stroke="#3d342e" stroke-width="5"/><path fill="none" stroke="#f4ead8" stroke-linecap="round" stroke-width="4" d="M150 150a130 130 0 0 1 196-28" class="glint" opacity=".34"/><path fill="none" stroke="#f4ead8" stroke-linecap="round" stroke-width="2" d="M168 292a96 96 0 0 0 150 36" class="glint" opacity=".16"/><circle cx="268" cy="230" r="52" fill="#6b1d2a"/><circle cx="268" cy="230" r="46" fill="none" stroke="#c6a15b" stroke-width="1.2"/><circle cx="268" cy="230" r="36" fill="none" stroke="#f4ead8" stroke-width="2.2"/><circle cx="268" cy="230" r="18" fill="#8d2a38"/><path fill="none" stroke="#f4ead8" stroke-linecap="round" stroke-width="1.4" d="M256 218a10 6 0 0 1 20 2" opacity=".85"/><circle cx="268" cy="230" r="4.2" fill="#f4ead8"/><circle cx="268" cy="230" r="1.7" fill="#120d0e"/></g><circle cx="455" cy="108" r="16" fill="#1a1412" stroke="#c6a15b" stroke-width="2.5"/><path fill="none" stroke="#c6a15b" stroke-linecap="round" stroke-width="6" d="M455 108c-28 34-62 70-98 96"/><path fill="none" stroke="#e7d3a1" stroke-linecap="round" stroke-width="4" d="m357 204-18 10"/><g class="glass"><path fill="#1c1416" stroke="#f4ead8" stroke-width="2.6" d="M518 118h92c3 58-16 108-46 132-30-24-49-74-46-132z"/><path fill="#6b1d2a" d="M534 176h60c1 28-10 52-30 66-20-14-31-38-30-66"/><ellipse cx="564" cy="186" fill="#8d2a38" class="swirl" rx="24" ry="8"/><path fill="none" stroke="#f4ead8" stroke-linecap="round" stroke-width="1.6" d="M544 188c8-8 20 8 36-2" class="swirl" opacity=".7"/><path fill="none" stroke="#f4ead8" stroke-width="1.8" d="M530 140c14 28 12 64 6 92" opacity=".55"/><path fill="none" stroke="#f4ead8" stroke-width="3.2" d="M564 250v78"/><path fill="none" stroke="#f4ead8" stroke-linecap="round" stroke-width="3.2" d="M524 332c26 18 54 18 80 0"/></g></svg>`;
 
 const hero = `
     <section class="hero cellar">
@@ -418,11 +430,17 @@ page({
         </div>
       </div>
       <h2>This preview</h2>
-      <p>The listings are examples, not our stock. Prices and grades are placeholders. The covers are the real sleeves, shown as examples, not copies we have. The sleeve images come from the Cover Art Archive. Logo sketches are on the <a href="/logos/">logos page</a>.</p>
+      <p>The listings are examples, not our stock. Prices and grades are placeholders. The covers are the real sleeves, shown as examples, not copies we have. The sleeve images come from the Cover Art Archive. Logo options are on the <a href="/logos/">logos page</a>.</p>
     </div>`,
 });
 
-const logos = [
+const fresh = [
+  ["pour", "01", "01-pour", "Pour", "A record seen from above. The label is a glass of wine, and the groove is a pour."],
+  ["bowl", "02", "02-bowl", "Bowl", "A wine glass whose bowl is a record."],
+  ["seal", "03", "03-seal", "Seal", "A W and V monogram in a brass groove ring."],
+];
+
+const earlier = [
   ["glass", "01", "01-glass-and-groove", "Glass &amp; Groove", "A wine glass whose bowl is a spinning record."],
   ["vine", "02", "02-vine-label", "Vine Label", "A grapevine growing across the label of a record."],
   ["tonearm", "03", "03-bottle-tonearm", "Bottle Tonearm", "A wine bottle shaped into the tonearm, needle on the disc."],
@@ -431,13 +449,50 @@ const logos = [
   ["cork", "06", "06-cork-and-groove", "Cork &amp; Groove", "A wine cork seen end-on, the face cut as a record."],
 ];
 
-const picker = logos.map(([id, , , name]) =>
+function boxSize(file) {
+  const svg = fs.readFileSync(path.join(root, "public/logos", file), "utf8");
+  const match = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+  const w = Number(match[1]);
+  const h = Number(match[2]);
+  return { w: Math.round(w * 2), h: Math.round(h * 2) };
+}
+
+const picker = [...fresh, ...earlier].map(([id, , , name]) =>
   `<button type="button" data-pick="${id}" aria-pressed="false">${name}</button>`).join("\n            ");
 
-const options = logos.map(([id, num, file, name, description]) => `
+const newOptions = fresh.map(([id, num, file, name, description]) => {
+  const lock = boxSize(`new/${file}-lockup.svg`);
+  const mark = boxSize(`new/${file}-mark.svg`);
+  const plain = name.replaceAll("&amp;", "and");
+  return `
       <section class="logo-option" id="${id}" aria-labelledby="${id}-title">
         <p class="eyebrow">${num}</p>
-        <h2 id="${id}-title">${name}</h2>
+        <h3 id="${id}-title">${name}</h3>
+        <p>${description}</p>
+        <p><button type="button" class="button" data-pick="${id}">Use this logo</button></p>
+        <p class="downloads">
+          <a href="/public/logos/new/${file}-lockup.svg" download>Lockup SVG</a>
+          <a href="/public/logos/new/${file}-mark.svg" download>Mark SVG</a>
+          <a href="/public/logos/new/${file}-lockup.png" download>Lockup PNG</a>
+          <a href="/public/logos/new/${file}-mark.png" download>Mark PNG</a>
+        </p>
+        <div class="stages stages-new">
+          <figure class="stage stage-ink">
+            <figcaption>Header lockup</figcaption>
+            <img src="/public/logos/new/${file}-lockup.svg" alt="${plain} lockup" width="${lock.w}" height="${lock.h}">
+          </figure>
+          <figure class="stage stage-ink">
+            <figcaption>Mark</figcaption>
+            <img src="/public/logos/new/${file}-mark.svg" alt="${plain} mark" width="${mark.w}" height="${mark.h}">
+          </figure>
+        </div>
+      </section>`;
+}).join("\n");
+
+const earlierOptions = earlier.map(([id, num, file, name, description]) => `
+      <section class="logo-option" id="${id}" aria-labelledby="${id}-title">
+        <p class="eyebrow">${num}</p>
+        <h3 id="${id}-title">${name}</h3>
         <p>${description}</p>
         <p><button type="button" class="button" data-pick="${id}">Use this logo</button></p>
         <p class="downloads">
@@ -458,20 +513,27 @@ const options = logos.map(([id, num, file, name, description]) => `
 
 page({
   file: "logos/index.html",
-  title: "Logo ideas, Wine & Vinyl",
-  description: "Six original hand-drawn logo proposals for Wine & Vinyl. No existing shop logo was found.",
+  title: "Logo options, Wine & Vinyl",
+  description: "Three new logo options for Wine & Vinyl, plus six earlier sketches. No existing shop logo was found.",
   current: "logos",
   scripts: ["/js/logos-page.js"],
   main: `
     <div class="wrap page-head">
-      <p class="eyebrow">Sketches</p>
-      <h1>Six tries at a logo</h1>
-      <p class="prose">We looked for a logo for this Somerset shop and didn't find one. wineandvinyl.co.uk is a holding page, not a shop site. Other businesses use similar names. These six are sketches for this preview. Pick one and the header keeps it in this browser.</p>
+      <p class="eyebrow">Marks</p>
+      <h1>Logo options</h1>
+      <p class="prose">We looked for a logo for this Somerset shop and didn't find one. wineandvinyl.co.uk is a holding page, not a shop site. Other businesses use similar names. The three at the top are drawn for this site. The six further down are earlier sketches. Pick one and the header keeps it in this browser.</p>
       <div class="picker" role="group" aria-label="Header logo">
             ${picker}
       </div>
       <p id="logo-status" role="status"></p>
-      ${options}
+      <section class="logo-group" aria-labelledby="new-options">
+        <h2 id="new-options">New options</h2>
+        ${newOptions}
+      </section>
+      <section class="logo-group" aria-labelledby="earlier-sketches">
+        <h2 id="earlier-sketches">Earlier sketches</h2>
+        ${earlierOptions}
+      </section>
     </div>`,
 });
 

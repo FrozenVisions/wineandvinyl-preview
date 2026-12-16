@@ -351,14 +351,7 @@ for (const logo of logos) {
   console.log(logo.file, png.width, "x", png.height);
 }
 
-const favicon = `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="4" fill="${WINE}"/>
-  ${record(32, 28, 16, rng(4))}
-  ${strokePaths([[32, 42], [32, 54]], 2.6, rng(5), 0.2)}
-  <ellipse cx="32" cy="55" rx="11" ry="2.6" fill="${INK}"/>
-</svg>`;
-fs.writeFileSync(path.join(root, "favicon.svg"), favicon);
+/* favicon.svg is the Pour mark from scripts/build-new-logos.mjs */
 
 const meta = Object.fromEntries(logos.map((logo) => [logo.id, {
   id: logo.id,
